@@ -42,7 +42,7 @@ public:
         // Apple Public Source License 2.0, section 2.3: the executable carries a notice of where its source is.
         compositor->addChild<Footnote>(
                 tr("The source code of the pointer acceleration curve is available under the Apple Public Source "
-                   "License 2.0 at https://github.com/dot-linux/dot-compositor."))
+                   "License 2.0 at https://github.com/dot-linux/orbital-compositor."))
                 ->setName("licenses:footnote");
     }
 };

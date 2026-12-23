@@ -141,8 +141,8 @@ msgid "Pointer acceleration curve"
 msgstr "指標加速曲線"
 
 #: src/pages/about/licensespage.cpp
-msgid "The source code of the pointer acceleration curve is available under the Apple Public Source License 2.0 at https://github.com/dot-linux/dot-compositor."
-msgstr "指標加速曲線的原始碼依 Apple Public Source License 2.0 提供於 https://github.com/dot-linux/dot-compositor。"
+msgid "The source code of the pointer acceleration curve is available under the Apple Public Source License 2.0 at https://github.com/dot-linux/orbital-compositor."
+msgstr "指標加速曲線的原始碼依 Apple Public Source License 2.0 提供於 https://github.com/dot-linux/orbital-compositor。"
 
 #: src/pages/accounts/accountspage.cpp src/window/pagelist.cpp
 msgid "Users"

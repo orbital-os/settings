@@ -141,8 +141,8 @@ msgid "Pointer acceleration curve"
 msgstr "Đường cong gia tốc con trỏ"
 
 #: src/pages/about/licensespage.cpp
-msgid "The source code of the pointer acceleration curve is available under the Apple Public Source License 2.0 at https://github.com/dot-linux/dot-compositor."
-msgstr "Mã nguồn của đường cong gia tốc con trỏ được phát hành theo Apple Public Source License 2.0 tại https://github.com/dot-linux/dot-compositor."
+msgid "The source code of the pointer acceleration curve is available under the Apple Public Source License 2.0 at https://github.com/dot-linux/orbital-compositor."
+msgstr "Mã nguồn của đường cong gia tốc con trỏ được phát hành theo Apple Public Source License 2.0 tại https://github.com/dot-linux/orbital-compositor."
 
 #: src/pages/accounts/accountspage.cpp src/window/pagelist.cpp
 msgid "Users"

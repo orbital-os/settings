@@ -141,8 +141,8 @@ msgid "Pointer acceleration curve"
 msgstr "ポインタの加速曲線"
 
 #: src/pages/about/licensespage.cpp
-msgid "The source code of the pointer acceleration curve is available under the Apple Public Source License 2.0 at https://github.com/dot-linux/dot-compositor."
-msgstr "ポインタの加速曲線のソースコードは、Apple Public Source License 2.0 の下で https://github.com/dot-linux/dot-compositor で公開されています。"
+msgid "The source code of the pointer acceleration curve is available under the Apple Public Source License 2.0 at https://github.com/dot-linux/orbital-compositor."
+msgstr "ポインタの加速曲線のソースコードは、Apple Public Source License 2.0 の下で https://github.com/dot-linux/orbital-compositor で公開されています。"
 
 #: src/pages/accounts/accountspage.cpp src/window/pagelist.cpp
 msgid "Users"

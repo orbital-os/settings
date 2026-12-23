@@ -4,8 +4,8 @@ The System Settings application for Dot Desktop.
 
 ## Dependencies
 
-Settings is built on [orbital-toolkit](https://github.com/dot-linux/dot-toolkit)
-and the clients of [orbital-framework](https://github.com/dot-linux/dot-framework);
+Settings is built on [orbital-toolkit](https://github.com/dot-linux/orbital-toolkit)
+and the clients of [orbital-framework](https://github.com/dot-linux/orbital-framework);
 install those first.
 
 Arch/Manjaro Dependencies:

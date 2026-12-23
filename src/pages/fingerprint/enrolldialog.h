@@ -10,7 +10,7 @@
 #include "dot/fprint/fingerprint_reader.h"
 #include "widgets/formdialog.h"
 
-namespace dot::ui {
+namespace orbital::ui {
 class Animation;
 class DialogButton;
 class Label;
@@ -28,8 +28,8 @@ class FingerprintView;
 class EnrollDialog : public FormDialog
 {
 public:
-    EnrollDialog(SettingsWindow& parent, dot::fprint::Reader& reader,
-                 std::unique_ptr<dot::fprint::Enrollment> enrollment);
+    EnrollDialog(SettingsWindow& parent, orbital::fprint::Reader& reader,
+                 std::unique_ptr<orbital::fprint::Enrollment> enrollment);
     ~EnrollDialog() override;
 
 private:
@@ -38,16 +38,16 @@ private:
     void tryAgain();
     void showAction(bool show);
 
-    dot::fprint::Reader& m_reader;
-    std::unique_ptr<dot::fprint::Enrollment> m_enrollment;
-    dot::base::Subscription m_changed;
+    orbital::fprint::Reader& m_reader;
+    std::unique_ptr<orbital::fprint::Enrollment> m_enrollment;
+    orbital::base::Subscription m_changed;
     FingerprintView* m_print;
-    dot::ui::Label* m_title;
-    dot::ui::Label* m_detail;
-    dot::ui::RowLayout* m_buttons;
-    std::unique_ptr<dot::ui::Animation> m_fade;
-    dot::ui::DialogButton* m_cancel;
-    dot::ui::DialogButton* m_action;
+    orbital::ui::Label* m_title;
+    orbital::ui::Label* m_detail;
+    orbital::ui::RowLayout* m_buttons;
+    std::unique_ptr<orbital::ui::Animation> m_fade;
+    orbital::ui::DialogButton* m_cancel;
+    orbital::ui::DialogButton* m_action;
 };
 
 } // namespace settings

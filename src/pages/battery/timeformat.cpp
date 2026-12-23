@@ -5,7 +5,7 @@
 
 #include "base/locale.h"
 
-using namespace dot::base;
+using namespace orbital::base;
 
 namespace settings::timeformat {
 

@@ -8,14 +8,14 @@
 
 #include "ui/view.h"
 
-namespace dot::ui {
+namespace orbital::ui {
 class Label;
 }
 
 namespace settings {
 
 // One shortcut drawn as key caps: [Ctrl] + [Shift] + [Q].
-class ShortcutKeys : public dot::ui::View
+class ShortcutKeys : public orbital::ui::View
 {
 public:
     explicit ShortcutKeys(std::vector<std::string> parts = {});
@@ -24,17 +24,17 @@ public:
     // Half-transparent caps, for a shortcut being replaced or a disabled row.
     void setDimmed(bool dimmed);
 
-    dot::ui::SizeF sizeHint() const override;
+    orbital::ui::SizeF sizeHint() const override;
 
 protected:
     void layout() override;
-    void paint(dot::ui::Painter& painter) override;
+    void paint(orbital::ui::Painter& painter) override;
 
 private:
     struct Part
     {
-        dot::ui::Label* plus = nullptr;
-        dot::ui::Label* cap = nullptr;
+        orbital::ui::Label* plus = nullptr;
+        orbital::ui::Label* cap = nullptr;
         // The cap's box, which its label is centred in.
         double capX = 0;
     };

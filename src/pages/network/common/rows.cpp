@@ -8,8 +8,8 @@
 #include "ui/theme.h"
 #include "widgets/iconbutton.h"
 
-using namespace dot::ui;
-namespace nm = dot::networkmanager;
+using namespace orbital::ui;
+namespace nm = orbital::networkmanager;
 
 namespace settings::network {
 

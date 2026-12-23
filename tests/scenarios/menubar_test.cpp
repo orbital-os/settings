@@ -12,8 +12,8 @@
 #include "scenario.h"
 #include "service_thread.h"
 
-using namespace dot::base;
-using namespace dot::ui;
+using namespace orbital::base;
+using namespace orbital::ui;
 using settings::testing::ServiceThread;
 
 namespace {

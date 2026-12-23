@@ -8,8 +8,8 @@
 #include "window/page.h"
 #include "window/pagelist.h"
 
-using namespace dot::ui;
-using dot::i18n::tr;
+using namespace orbital::ui;
+using orbital::i18n::tr;
 
 namespace settings {
 
@@ -21,13 +21,13 @@ public:
     explicit LicensesPage(SettingsWindow& window)
         : Page(window, tr("Open-Source Licenses"))
     {
-        Section* dot = content()->addChild<Section>("Orbital OS");
+        Section* dot = content()->addChild<Section>("Orbital");
         Card* dotCard = dot->addChild<Card>(Card::Style::List);
         dotCard->addChild<InfoRow>(tr("Desktop and applications"), "BSD-3-Clause")->setName("licenses:notice");
         dot->addChild<Footnote>(tr("Terminal and the icon theme are under the GNU General Public License 3.0."))
                 ->setName("licenses:footnote");
-        dot->addChild<Footnote>(tr("Orbital OS is based on Cutefish, Copyright 2026 Reion Wong, "
-                                   "https://github.com/cutefishos. Orbital OS is not affiliated with Cutefish."))
+        dot->addChild<Footnote>(tr("Orbital is based on Cutefish, Copyright 2026 Reion Wong, "
+                                   "https://github.com/cutefishos. Orbital is not affiliated with Cutefish."))
                 ->setName("licenses:attribution");
 
         Section* compositor = content()->addChild<Section>(tr("Compositor"));

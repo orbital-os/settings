@@ -11,7 +11,7 @@
 #include "base/settings.h"
 
 namespace fs = std::filesystem;
-using namespace dot::base;
+using namespace orbital::base;
 
 namespace settings {
 
@@ -97,14 +97,14 @@ CursorTheme::List CursorTheme::installed()
     return list;
 }
 
-dot::ui::Image CursorTheme::preview() const
+orbital::ui::Image CursorTheme::preview() const
 {
     XcursorImages* images = XcursorLibraryLoadImages(m_sample.c_str(), id.c_str(), kSampleSize);
     if (!images)
         images = XcursorLibraryLoadImages("left_ptr", id.c_str(), kSampleSize);
     if (!images)
         return {};
-    dot::ui::Image result;
+    orbital::ui::Image result;
     if (images->nimage > 0) {
         const XcursorImage* frame = images->images[0];
         const int width = int(frame->width);
@@ -128,7 +128,7 @@ dot::ui::Image CursorTheme::preview() const
         const int contentWidth = right - left + 1;
         const int contentHeight = bottom - top + 1;
         const int extent = std::max(contentWidth, contentHeight) + kPadding * 2;
-        result = dot::ui::Image(extent, extent);
+        result = orbital::ui::Image(extent, extent);
         const int offsetX = (extent - contentWidth) / 2;
         const int offsetY = (extent - contentHeight) / 2;
         for (int y = 0; y < contentHeight; ++y) {

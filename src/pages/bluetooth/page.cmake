@@ -1,5 +1,5 @@
 find_package(DotClients REQUIRED COMPONENTS bluez)
-target_link_libraries(settings-core PUBLIC Dot::BluezClient)
+target_link_libraries(settings-core PUBLIC Orbital::BluezClient)
 
 if(BUILD_TESTING)
     # The scenario tests' fake BlueZ answers sd-bus calls for any object path.

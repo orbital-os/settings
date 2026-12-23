@@ -9,7 +9,7 @@
 
 #include "ui/view.h"
 
-namespace dot::ui {
+namespace orbital::ui {
 class ColumnLayout;
 class Label;
 }
@@ -21,19 +21,19 @@ class SelectionPreview;
 
 // A choice shown as a picture with its name below, ringed in the accent
 // colour while checked.
-class ImageSelectionItem : public dot::ui::View
+class ImageSelectionItem : public orbital::ui::View
 {
 public:
     // A picture filling the preview inside the ring's inset.
-    ImageSelectionItem(std::string path, std::string text, dot::ui::SizeF previewSize);
+    ImageSelectionItem(std::string path, std::string text, orbital::ui::SizeF previewSize);
     // A view of its own size centred in the preview, such as an icon.
-    ImageSelectionItem(std::unique_ptr<dot::ui::View> icon, std::string text, dot::ui::SizeF previewSize,
+    ImageSelectionItem(std::unique_ptr<orbital::ui::View> icon, std::string text, orbital::ui::SizeF previewSize,
                        double previewInset = 4);
 
     void setChecked(bool checked);
     bool isChecked() const { return m_checked; }
 
-    dot::ui::SizeF sizeHint() const override;
+    orbital::ui::SizeF sizeHint() const override;
     double heightForWidth(double width) const override;
     bool acceptsPointer() const override { return true; }
 
@@ -41,15 +41,15 @@ public:
 
 protected:
     void layout() override;
-    void pointerPress(const dot::ui::PointerEvent& event) override;
-    void pointerRelease(const dot::ui::PointerEvent& event) override;
+    void pointerPress(const orbital::ui::PointerEvent& event) override;
+    void pointerRelease(const orbital::ui::PointerEvent& event) override;
 
 private:
     void build(std::string text);
 
-    dot::ui::ColumnLayout* m_layout;
+    orbital::ui::ColumnLayout* m_layout;
     SelectionPreview* m_preview;
-    dot::ui::Label* m_label;
+    orbital::ui::Label* m_label;
     bool m_checked = false;
     bool m_pressed = false;
 };

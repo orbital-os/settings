@@ -14,7 +14,7 @@
 #include "widgets/card.h"
 #include "widgets/metrics.h"
 
-using namespace dot::ui;
+using namespace orbital::ui;
 
 namespace settings {
 

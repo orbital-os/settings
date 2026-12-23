@@ -8,7 +8,7 @@
 
 #include "base/event_loop.h"
 
-using namespace dot::base;
+using namespace orbital::base;
 
 namespace settings {
 

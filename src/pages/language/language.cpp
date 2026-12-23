@@ -16,8 +16,8 @@
 #include "base/paths.h"
 #include "base/settings.h"
 
-using namespace dot::base;
-using dot::i18n::tr;
+using namespace orbital::base;
+using orbital::i18n::tr;
 
 namespace settings {
 
@@ -66,7 +66,7 @@ std::vector<std::string> Language::preferredLanguageCodes(const std::string& con
 
 std::string Language::displayLanguage()
 {
-    return dot::base::Locale::system().name();
+    return orbital::base::Locale::system().name();
 }
 
 std::vector<LanguageEntry> Language::catalog(const std::string& displayCode)

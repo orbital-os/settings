@@ -10,8 +10,8 @@
 
 #include "window/options.h"
 
-using dot::upower::Device;
-using dot::upower::HistorySample;
+using orbital::upower::Device;
+using orbital::upower::HistorySample;
 
 namespace settings {
 

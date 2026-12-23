@@ -26,7 +26,7 @@ public:
     void setControlShown(const std::string& control, bool shown);
 
 private:
-    dot::base::dbus::Proxy m_menuBar;
+    orbital::base::dbus::Proxy m_menuBar;
     bool m_wifi = true;
     bool m_battery = true;
     bool m_sound = true;

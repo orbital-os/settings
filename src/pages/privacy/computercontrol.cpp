@@ -5,7 +5,7 @@
 
 #include <cstdio>
 
-using namespace dot::base;
+using namespace orbital::base;
 
 namespace settings {
 

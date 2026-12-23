@@ -7,7 +7,7 @@
 
 #include "ui/scroll_view.h"
 
-namespace dot::ui {
+namespace orbital::ui {
 class ColumnLayout;
 }
 
@@ -18,7 +18,7 @@ class SettingsWindow;
 // A page of the window: a vertical scroll view whose content runs up under
 // the floating window header, with the page margins and the rhythm between
 // sections. The title is drawn by the window header.
-class Page : public dot::ui::ScrollView
+class Page : public orbital::ui::ScrollView
 {
 public:
     Page(SettingsWindow& window, std::string title);
@@ -28,18 +28,18 @@ public:
     SettingsWindow& settingsWindow() const { return m_settingsWindow; }
 
     // The column the page's sections go into.
-    dot::ui::ColumnLayout* content() const { return m_content; }
+    orbital::ui::ColumnLayout* content() const { return m_content; }
 
     // A wheel or touchpad scroll that landed on the header over the page.
-    bool scrollFromHeader(const dot::ui::ScrollEvent& event) { return scroll(event); }
+    bool scrollFromHeader(const orbital::ui::ScrollEvent& event) { return scroll(event); }
 
 protected:
-    void paint(dot::ui::Painter& painter) override;
+    void paint(orbital::ui::Painter& painter) override;
 
 private:
     SettingsWindow& m_settingsWindow;
     std::string m_title;
-    dot::ui::ColumnLayout* m_content;
+    orbital::ui::ColumnLayout* m_content;
 };
 
 // The page shown for an entry whose page is not ported yet.

@@ -8,8 +8,8 @@
 #include "base/i18n.h"
 #include "window/page.h"
 
-using namespace dot::ui;
-using dot::i18n::trNoop;
+using namespace orbital::ui;
+using orbital::i18n::trNoop;
 
 namespace settings {
 

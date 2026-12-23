@@ -11,8 +11,8 @@
 #include "service_thread.h"
 #include "widgets/sliderrow.h"
 
-using namespace dot::base;
-using namespace dot::ui;
+using namespace orbital::base;
+using namespace orbital::ui;
 using namespace settings;
 using settings::testing::FakeMouse;
 using settings::testing::ServiceThread;

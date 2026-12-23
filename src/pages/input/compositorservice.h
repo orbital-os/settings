@@ -38,7 +38,7 @@ public:
     std::string stringValue(const std::string& name, const std::string& fallback = {}) const;
     std::vector<std::string> stringListValue(const std::string& name) const;
 
-    const dot::base::dbus::Proxy& proxy() const { return m_proxy; }
+    const orbital::base::dbus::Proxy& proxy() const { return m_proxy; }
 
     // Calls a setter. When the service refuses, every property is read
     // again, so the page goes back to what the service has. done, when
@@ -49,13 +49,13 @@ public:
         callWithReply(method, {}, args...);
     }
     template<typename... Args>
-    void callWithReply(const std::string& method, std::function<void(const dot::base::dbus::Reply&)> done,
+    void callWithReply(const std::string& method, std::function<void(const orbital::base::dbus::Reply&)> done,
                        const Args&... args)
     {
         if (!m_available)
             return;
         const uint64_t id = ++m_lastCall;
-        m_calls[id] = m_proxy.callAsync(method, [this, id, method, done](const dot::base::dbus::Reply& reply) {
+        m_calls[id] = m_proxy.callAsync(method, [this, id, method, done](const orbital::base::dbus::Reply& reply) {
             finishCall(id, method, reply);
             if (done)
                 done(reply);
@@ -63,22 +63,22 @@ public:
     }
 
     // After the values were read again, or the service came or went.
-    dot::base::Signal<> changed;
+    orbital::base::Signal<> changed;
 
 private:
-    const dot::base::dbus::Variant* find(const std::string& name) const;
+    const orbital::base::dbus::Variant* find(const std::string& name) const;
     void reload();
-    void finishCall(uint64_t id, const std::string& method, const dot::base::dbus::Reply& reply);
+    void finishCall(uint64_t id, const std::string& method, const orbital::base::dbus::Reply& reply);
 
-    dot::base::dbus::Proxy m_proxy;
-    dot::base::dbus::NameWatch m_watch;
-    dot::base::dbus::Match m_signals;
-    dot::base::dbus::PendingCall m_reload;
-    std::map<uint64_t, dot::base::dbus::PendingCall> m_calls;
+    orbital::base::dbus::Proxy m_proxy;
+    orbital::base::dbus::NameWatch m_watch;
+    orbital::base::dbus::Match m_signals;
+    orbital::base::dbus::PendingCall m_reload;
+    std::map<uint64_t, orbital::base::dbus::PendingCall> m_calls;
     uint64_t m_lastCall = 0;
     // Tells a posted task whether this is still there.
     std::shared_ptr<int> m_alive = std::make_shared<int>(0);
-    dot::base::dbus::VariantMap m_properties;
+    orbital::base::dbus::VariantMap m_properties;
     bool m_available = false;
 };
 

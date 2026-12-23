@@ -7,7 +7,7 @@
 
 #include "window/options.h"
 
-using namespace dot::networkmanager;
+using namespace orbital::networkmanager;
 
 namespace settings::network {
 

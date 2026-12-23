@@ -18,7 +18,7 @@ namespace settings::wallpapers {
 
 static bool isImage(const fs::path& path)
 {
-    const std::string extension = dot::base::strings::toAsciiLower(path.extension().string());
+    const std::string extension = orbital::base::strings::toAsciiLower(path.extension().string());
     for (const char* known : {".jpg", ".jpeg", ".png", ".webp", ".bmp", ".tif", ".tiff", ".avif"}) {
         if (extension == known)
             return true;
@@ -45,9 +45,9 @@ static void collect(const fs::path& directory, std::vector<std::string>& out)
 
 std::vector<std::string> system()
 {
-    const std::string userData = fs::path(dot::base::paths::dataHome()).lexically_normal().string();
+    const std::string userData = fs::path(orbital::base::paths::dataHome()).lexically_normal().string();
     std::vector<std::string> result;
-    for (const std::string& dataPath : dot::base::paths::dataDirectories()) {
+    for (const std::string& dataPath : orbital::base::paths::dataDirectories()) {
         if (fs::path(dataPath).lexically_normal().string() == userData)
             continue;
         const fs::path directory = fs::path(dataPath) / "backgrounds/dot-linux";

@@ -18,11 +18,11 @@
 #include "widgets/rowcombobox.h"
 #include "widgets/sections.h"
 
-using namespace dot::ui;
-using dot::i18n::format;
-using dot::i18n::tr;
-using dot::i18n::trNoop;
-namespace nm = dot::networkmanager;
+using namespace orbital::ui;
+using orbital::i18n::format;
+using orbital::i18n::tr;
+using orbital::i18n::trNoop;
+namespace nm = orbital::networkmanager;
 
 namespace settings::network {
 

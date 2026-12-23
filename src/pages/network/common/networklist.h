@@ -21,23 +21,23 @@ public:
     ~NetworkList();
 
     bool isMock() const { return !m_model; }
-    const std::vector<dot::networkmanager::NetworkItem>& items() const;
+    const std::vector<orbital::networkmanager::NetworkItem>& items() const;
     // One type of row, sorted for a list.
-    std::vector<dot::networkmanager::NetworkItem> rows(dot::networkmanager::ConnectionType type) const;
+    std::vector<orbital::networkmanager::NetworkItem> rows(orbital::networkmanager::ConnectionType type) const;
     // The row whose key, connection path or SSID is the value.
-    std::optional<dot::networkmanager::NetworkItem> find(const std::string& connectionPath,
+    std::optional<orbital::networkmanager::NetworkItem> find(const std::string& connectionPath,
                                                               const std::string& ssid = {}) const;
 
-    dot::base::Signal<> changed;
+    orbital::base::Signal<> changed;
 
 private:
-    std::unique_ptr<dot::networkmanager::NetworkModel> m_model;
-    std::vector<dot::networkmanager::NetworkItem> m_mock;
-    dot::base::Subscription m_subscription;
+    std::unique_ptr<orbital::networkmanager::NetworkModel> m_model;
+    std::vector<orbital::networkmanager::NetworkItem> m_mock;
+    orbital::base::Subscription m_subscription;
 };
 
 // The sample networks: a connected and a saved Wi-Fi network, two others,
 // and two wired connections.
-std::vector<dot::networkmanager::NetworkItem> mockNetworks();
+std::vector<orbital::networkmanager::NetworkItem> mockNetworks();
 
 } // namespace settings::network

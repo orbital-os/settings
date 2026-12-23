@@ -12,9 +12,9 @@
 #include "window/pagelist.h"
 #include "window/settingswindow.h"
 
-using namespace dot::ui;
-using dot::i18n::tr;
-namespace nm = dot::networkmanager;
+using namespace orbital::ui;
+using orbital::i18n::tr;
+namespace nm = orbital::networkmanager;
 
 namespace settings::network {
 
@@ -57,7 +57,7 @@ private:
 
     nm::EnabledConnections m_enabled;
     nm::Handler m_handler;
-    std::vector<dot::base::Subscription> m_subscriptions;
+    std::vector<orbital::base::Subscription> m_subscriptions;
     NavigationItem* m_hotspot;
 };
 

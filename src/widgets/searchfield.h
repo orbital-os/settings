@@ -9,12 +9,12 @@ namespace settings {
 
 // Settings' search field: the toolkit's pill at 28 high, its glyphs 8 from
 // the ends and 4 from the text.
-class SearchField : public dot::ui::SearchField
+class SearchField : public orbital::ui::SearchField
 {
 public:
     SearchField();
 
-    dot::ui::SizeF sizeHint() const override;
+    orbital::ui::SizeF sizeHint() const override;
 };
 
 } // namespace settings

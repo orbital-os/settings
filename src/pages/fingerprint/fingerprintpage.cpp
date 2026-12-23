@@ -27,13 +27,13 @@
 #include "window/pagelist.h"
 #include "window/settingswindow.h"
 
-using namespace dot;
-using namespace dot::ui;
-using dot::fprint::Enrollment;
-using dot::fprint::Failure;
-using dot::fprint::Finger;
-using dot::i18n::format;
-using dot::i18n::tr;
+using namespace orbital;
+using namespace orbital::ui;
+using orbital::fprint::Enrollment;
+using orbital::fprint::Failure;
+using orbital::fprint::Finger;
+using orbital::i18n::format;
+using orbital::i18n::tr;
 
 namespace settings {
 

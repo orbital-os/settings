@@ -47,7 +47,7 @@ public:
     std::string shortcutConvention() const;
     void setShortcutConvention(const std::string& convention);
 
-    dot::base::Signal<>& changed() { return m_service.changed; }
+    orbital::base::Signal<>& changed() { return m_service.changed; }
 
 private:
     CompositorService m_service;

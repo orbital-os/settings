@@ -6,15 +6,15 @@
 #include "base/i18n.h"
 #include "widgets/metrics.h"
 
-using namespace dot::ui;
-using dot::i18n::tr;
+using namespace orbital::ui;
+using orbital::i18n::tr;
 
 namespace settings {
 
 static constexpr double kHeight = 28;
 
 SearchField::SearchField()
-    : dot::ui::SearchField(tr("Search"))
+    : orbital::ui::SearchField(tr("Search"))
 {
     setIconMetrics(metrics::s, metrics::xs, metrics::xs);
     setLayoutHints({.fillWidth = true});
@@ -22,7 +22,7 @@ SearchField::SearchField()
 
 SizeF SearchField::sizeHint() const
 {
-    return {dot::ui::SearchField::sizeHint().width, kHeight};
+    return {orbital::ui::SearchField::sizeHint().width, kHeight};
 }
 
 } // namespace settings

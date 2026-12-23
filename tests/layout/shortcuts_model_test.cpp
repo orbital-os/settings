@@ -11,8 +11,8 @@
 #include "ui/window.h"
 #include "window/settingswindow.h"
 
-using namespace dot::base;
-using namespace dot::ui;
+using namespace orbital::base;
+using namespace orbital::ui;
 using namespace settings;
 using settings::testing::FakeShortcuts;
 using settings::testing::ServiceThread;

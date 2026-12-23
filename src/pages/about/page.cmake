@@ -1,2 +1,2 @@
 find_package(DotClients REQUIRED COMPONENTS bluez)
-target_link_libraries(settings-core PUBLIC Dot::BluezClient)
+target_link_libraries(settings-core PUBLIC Orbital::BluezClient)

@@ -12,11 +12,11 @@
 #include "base/json.h"
 
 
-using namespace dot::base;
-using dot::i18n::format;
-using dot::i18n::tr;
-using dot::i18n::trc;
-using dot::i18n::trNoop;
+using namespace orbital::base;
+using orbital::i18n::format;
+using orbital::i18n::tr;
+using orbital::i18n::trc;
+using orbital::i18n::trNoop;
 
 namespace settings {
 

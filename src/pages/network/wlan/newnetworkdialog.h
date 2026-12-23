@@ -11,7 +11,7 @@
 
 #include "dot/networkmanager/handler.h"
 
-namespace dot::ui {
+namespace orbital::ui {
 class DialogButton;
 class TextField;
 }
@@ -39,7 +39,7 @@ public:
 
     // An enterprise network in range; shows nothing once the access point is gone.
     void openNetwork(const std::string& accessPoint,
-                     const std::optional<dot::networkmanager::WirelessNetwork>& network);
+                     const std::optional<orbital::networkmanager::WirelessNetwork>& network);
     void show();
     void close();
     bool isOpen() const;
@@ -51,10 +51,10 @@ public:
     bool canJoin() const;
     void join();
 
-    dot::ui::TextField* nameField() const { return m_name; }
+    orbital::ui::TextField* nameField() const { return m_name; }
     RowComboBox* securityBox() const { return m_security; }
-    dot::ui::TextField* userNameField() const { return m_userName; }
-    dot::ui::TextField* passwordField() const { return m_password; }
+    orbital::ui::TextField* userNameField() const { return m_userName; }
+    orbital::ui::TextField* passwordField() const { return m_password; }
     FormDialog* dialog() const { return m_dialog.get(); }
 
     // Joining a hidden network: its name, the user name of an enterprise
@@ -82,15 +82,15 @@ private:
 
     Card* m_form = nullptr;
     TextFieldRow* m_nameRow = nullptr;
-    dot::ui::TextField* m_name = nullptr;
+    orbital::ui::TextField* m_name = nullptr;
     ListRow* m_securityRow = nullptr;
     RowComboBox* m_security = nullptr;
     TextFieldRow* m_userNameRow = nullptr;
-    dot::ui::TextField* m_userName = nullptr;
+    orbital::ui::TextField* m_userName = nullptr;
     TextFieldRow* m_passwordRow = nullptr;
-    dot::ui::TextField* m_password = nullptr;
+    orbital::ui::TextField* m_password = nullptr;
     Footnote* m_certificateNote = nullptr;
-    dot::ui::DialogButton* m_joinButton = nullptr;
+    orbital::ui::DialogButton* m_joinButton = nullptr;
 };
 
 } // namespace settings::network

@@ -34,14 +34,14 @@
 #include "window/pagelist.h"
 #include "window/settingswindow.h"
 
-using namespace dot;
-using namespace dot::display;
-using namespace dot::ui;
+using namespace orbital;
+using namespace orbital::display;
+using namespace orbital::ui;
 using namespace std::chrono_literals;
-using dot::i18n::format;
-using dot::i18n::tr;
-using dot::i18n::trc;
-using dot::i18n::trn;
+using orbital::i18n::format;
+using orbital::i18n::tr;
+using orbital::i18n::trc;
+using orbital::i18n::trn;
 
 namespace settings {
 

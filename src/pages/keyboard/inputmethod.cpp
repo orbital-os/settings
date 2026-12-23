@@ -9,7 +9,7 @@
 #include "base/file.h"
 #include "base/paths.h"
 
-using namespace dot::base;
+using namespace orbital::base;
 
 namespace settings {
 

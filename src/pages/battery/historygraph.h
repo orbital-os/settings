@@ -12,7 +12,7 @@
 #include "ui/path.h"
 #include "ui/view.h"
 
-namespace dot::ui {
+namespace orbital::ui {
 class Animation;
 class Label;
 }
@@ -23,7 +23,7 @@ namespace settings {
 // curve, coloured by whether the computer was plugged in, with a legend, a
 // value axis on the right and a time axis below. The pointer reads the curve
 // off: a marker on it, and the value and time in place of the legend.
-class HistoryGraph : public dot::ui::View
+class HistoryGraph : public orbital::ui::View
 {
 public:
     struct Point
@@ -47,7 +47,7 @@ public:
 
 protected:
     void layout() override;
-    void paint(dot::ui::Painter& painter) override;
+    void paint(orbital::ui::Painter& painter) override;
 
 private:
     class Legend;
@@ -60,10 +60,10 @@ private:
         std::vector<double> ys;
         std::vector<double> tangents;
         std::vector<uint32_t> states;
-        dot::ui::Path batteryLine;
-        dot::ui::Path powerLine;
-        dot::ui::Path batteryArea;
-        dot::ui::Path powerArea;
+        orbital::ui::Path batteryLine;
+        orbital::ui::Path powerLine;
+        orbital::ui::Path batteryArea;
+        orbital::ui::Path powerArea;
     };
 
     struct ProbePoint
@@ -88,10 +88,10 @@ private:
     double yFor(double value) const;
     void startReveal();
     void setHoverX(std::optional<double> x);
-    dot::ui::Color batteryColor() const;
-    dot::ui::Color powerColor() const;
+    orbital::ui::Color batteryColor() const;
+    orbital::ui::Color powerColor() const;
     double labelFontSize() const;
-    dot::ui::Label* addAxisLabel();
+    orbital::ui::Label* addAxisLabel();
 
     std::vector<Point> m_points;
     double m_end = 0;
@@ -104,10 +104,10 @@ private:
     Curve m_curve;
     bool m_curveDirty = true;
     double m_reveal = 0;
-    std::unique_ptr<dot::ui::Animation> m_revealAnimation;
+    std::unique_ptr<orbital::ui::Animation> m_revealAnimation;
 
     // Where the plot sits in the graph, from the last layout.
-    dot::ui::RectF m_plot;
+    orbital::ui::RectF m_plot;
     double m_headerHeight = 0;
     double m_textBaseline = 0;
     Ticks m_ticks;
@@ -118,13 +118,13 @@ private:
     Legend* m_legend;
     PlotArea* m_plotArea;
     Readout* m_readout;
-    std::vector<dot::ui::Label*> m_valueLabels;
-    std::vector<dot::ui::Label*> m_tickLabels;
+    std::vector<orbital::ui::Label*> m_valueLabels;
+    std::vector<orbital::ui::Label*> m_tickLabels;
     // For measuring only, never shown.
-    dot::ui::Label* m_digits;
-    dot::ui::Label* m_maximumLabel;
-    dot::ui::Label* m_timeLabel;
-    dot::ui::Label* m_dayLabel;
+    orbital::ui::Label* m_digits;
+    orbital::ui::Label* m_maximumLabel;
+    orbital::ui::Label* m_timeLabel;
+    orbital::ui::Label* m_dayLabel;
 };
 
 } // namespace settings

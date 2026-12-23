@@ -18,9 +18,9 @@
 #include "window/pagelist.h"
 #include "window/settingswindow.h"
 
-using namespace dot::ui;
-using dot::i18n::format;
-using dot::i18n::tr;
+using namespace orbital::ui;
+using orbital::i18n::format;
+using orbital::i18n::tr;
 
 namespace settings {
 
@@ -46,7 +46,7 @@ public:
         logo->setTint(ColorRecipe(ColorId::Text));
         logo->setLayoutHints({.preferredWidth = 96, .preferredHeight = 96,
                               .horizontalAlignment = Alignment::Center, .verticalAlignment = Alignment::Start});
-        Label* name = brand->addChild<Label>("Orbital OS");
+        Label* name = brand->addChild<Label>("Orbital");
         name->setFontSize(metrics::points(22));
         name->setWeight(700);
         name->setColor(ColorRecipe(ColorId::Text));
@@ -134,7 +134,7 @@ private:
     ListRow* m_nameRow;
     TextField* m_name;
     bool m_selectOnFinish = false;
-    dot::base::Subscription m_nameChanged;
+    orbital::base::Subscription m_nameChanged;
 };
 
 } // namespace

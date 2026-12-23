@@ -60,16 +60,16 @@ public:
     void cancel();
     void restart();
 
-    dot::base::Signal<> changed;
+    orbital::base::Signal<> changed;
 
 private:
     void reload();
-    void apply(const dot::base::dbus::VariantMap& properties);
+    void apply(const orbital::base::dbus::VariantMap& properties);
 
-    dot::base::dbus::Proxy m_service;
-    dot::base::dbus::NameWatch m_watch;
-    dot::base::dbus::Match m_changedMatch;
-    dot::base::dbus::PendingCall m_reload;
+    orbital::base::dbus::Proxy m_service;
+    orbital::base::dbus::NameWatch m_watch;
+    orbital::base::dbus::Match m_changedMatch;
+    orbital::base::dbus::PendingCall m_reload;
     State m_state = State::Unknown;
     std::vector<Update> m_updates;
     Phase m_phase = Phase::Downloading;

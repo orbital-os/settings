@@ -34,7 +34,7 @@ struct FakeShortcuts
     std::vector<std::string> calls;
     std::string nextResult = "{\"result\":\"success\"}";
     // On the service thread only.
-    dot::base::dbus::Object* object = nullptr;
+    orbital::base::dbus::Object* object = nullptr;
 
     std::vector<std::string> takeCalls()
     {
@@ -58,9 +58,9 @@ struct FakeShortcuts
     }
 };
 
-inline std::shared_ptr<void> serveShortcuts(dot::base::dbus::Connection& bus, FakeShortcuts& fake)
+inline std::shared_ptr<void> serveShortcuts(orbital::base::dbus::Connection& bus, FakeShortcuts& fake)
 {
-    auto object = std::make_shared<dot::base::dbus::Object>(&bus, "/org/dot/Shortcuts1",
+    auto object = std::make_shared<orbital::base::dbus::Object>(&bus, "/org/dot/Shortcuts1",
                                                                  "org.dot.Shortcuts1");
     object->addProperty("shortcutConvention", [&fake] {
         std::lock_guard guard(fake.mutex);

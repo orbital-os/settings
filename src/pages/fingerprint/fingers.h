@@ -18,20 +18,20 @@ namespace settings {
 inline constexpr size_t kMaxFingerprints = 5;
 
 // The system bus fprintd is on; tests point it at their own.
-dot::base::dbus::Connection* fingerprintBus();
-void setFingerprintBus(dot::base::dbus::Connection* bus);
+orbital::base::dbus::Connection* fingerprintBus();
+void setFingerprintBus(orbital::base::dbus::Connection* bus);
 
 // The fingers in the order new fingerprints take them: the index fingers
 // first, then the middle ones, the thumbs, and the rest.
-const std::vector<dot::fprint::Finger>& fingerOrder();
+const std::vector<orbital::fprint::Finger>& fingerOrder();
 
 // The stored fingers in that order, which is the order of the page's list.
-std::vector<dot::fprint::Finger> inFingerOrder(const std::vector<dot::fprint::Finger>& enrolled);
+std::vector<orbital::fprint::Finger> inFingerOrder(const std::vector<orbital::fprint::Finger>& enrolled);
 
 // The finger a new fingerprint is stored under: the first of fingerOrder()
 // that has none yet. The page numbers its fingerprints, so which finger it
 // is does not matter to the user.
-std::optional<dot::fprint::Finger> freeFinger(const std::vector<dot::fprint::Finger>& enrolled);
+std::optional<orbital::fprint::Finger> freeFinger(const std::vector<orbital::fprint::Finger>& enrolled);
 
 // "Fingerprint 1" for the first row of the list.
 std::string fingerprintName(int number);

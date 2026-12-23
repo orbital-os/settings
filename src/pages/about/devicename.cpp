@@ -7,8 +7,8 @@
 #include <cstdio>
 #include <unistd.h>
 
-using namespace dot;
-using namespace dot::base;
+using namespace orbital;
+using namespace orbital::base;
 
 namespace settings {
 

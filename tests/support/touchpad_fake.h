@@ -18,12 +18,12 @@ struct FakeTouchpad
     bool tapToClick = false;
     double pointerAcceleration = 0;
     double scrollSpeed = 0.5;
-    dot::base::dbus::Object* object = nullptr;
+    orbital::base::dbus::Object* object = nullptr;
 };
 
-inline std::shared_ptr<void> serveTouchpad(dot::base::dbus::Connection& bus, FakeTouchpad& fake)
+inline std::shared_ptr<void> serveTouchpad(orbital::base::dbus::Connection& bus, FakeTouchpad& fake)
 {
-    auto object = std::make_shared<dot::base::dbus::Object>(&bus, "/org/dot/Touchpad1",
+    auto object = std::make_shared<orbital::base::dbus::Object>(&bus, "/org/dot/Touchpad1",
                                                                  "org.dot.Touchpad1");
     object->addProperty("available", [] { return true; });
     object->addProperty("enabled", [] { return true; });

@@ -11,7 +11,7 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 include(GNUInstallDirs)
 include(CTest)
 
-find_package(DotToolkit REQUIRED)
+find_package(OrbitalToolkit REQUIRED)
 
 # Where the pictures are looked up; a scratch build that is never installed
 # can point it at src/ instead.
@@ -81,7 +81,7 @@ foreach(source ${SETTINGS_CORE_PAGE_SOURCES})
 endforeach()
 add_library(settings-core STATIC ${SETTINGS_CORE_SOURCES})
 target_include_directories(settings-core PUBLIC src)
-target_link_libraries(settings-core PUBLIC Dot::ToolkitBase)
+target_link_libraries(settings-core PUBLIC Orbital::ToolkitBase)
 
 # Objects rather than an archive: a page is only referenced by its static
 # registration, which a linker would drop from an archive.
@@ -109,7 +109,7 @@ add_library(settings-ui OBJECT
 )
 target_include_directories(settings-ui PUBLIC src)
 target_compile_definitions(settings-ui PUBLIC SETTINGS_DATA_DIR="${SETTINGS_DATA_DIR}")
-target_link_libraries(settings-ui PUBLIC settings-core Dot::Toolkit)
+target_link_libraries(settings-ui PUBLIC settings-core Orbital::Toolkit)
 
 # A page's own dependencies: src/pages/<page>/page.cmake finds and links
 # them to settings-core, whose models need them, and through it to settings-ui.

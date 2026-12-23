@@ -12,7 +12,7 @@
 #include "ui/theme.h"
 #include "ui/window.h"
 
-using namespace dot::ui;
+using namespace orbital::ui;
 
 namespace settings {
 

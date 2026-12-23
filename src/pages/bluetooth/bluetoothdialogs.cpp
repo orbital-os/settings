@@ -16,11 +16,11 @@
 #include "widgets/listrow.h"
 #include "widgets/metrics.h"
 
-using namespace dot;
-using namespace dot::ui;
-using dot::i18n::tr;
-using dot::i18n::trc;
-using dot::i18n::trNoop;
+using namespace orbital;
+using namespace orbital::ui;
+using orbital::i18n::tr;
+using orbital::i18n::trc;
+using orbital::i18n::trNoop;
 
 namespace settings {
 

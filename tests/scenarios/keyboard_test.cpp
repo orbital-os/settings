@@ -6,7 +6,7 @@
 #include "pages/keyboard/keyboard.h"
 #include "scenario.h"
 
-using namespace dot::ui;
+using namespace orbital::ui;
 using namespace settings;
 
 TEST(KeyboardLayoutPage, FiltersByNameOrIdAndSaysWhenNothingMatches)

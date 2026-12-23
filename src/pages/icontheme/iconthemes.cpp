@@ -13,7 +13,7 @@
 #include "base/settings.h"
 
 namespace fs = std::filesystem;
-using namespace dot::base;
+using namespace orbital::base;
 
 namespace settings {
 

@@ -9,7 +9,7 @@
 #include "pages/mouse/mouse.h"
 #include "service_thread.h"
 
-using namespace dot::base;
+using namespace orbital::base;
 using namespace settings;
 using settings::testing::FakeMouse;
 using settings::testing::ServiceThread;

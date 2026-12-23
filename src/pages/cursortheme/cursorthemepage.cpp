@@ -21,9 +21,9 @@
 #include "window/page.h"
 #include "window/pagelist.h"
 
-using namespace dot::ui;
-using dot::appearance::Appearance;
-using dot::i18n::tr;
+using namespace orbital::ui;
+using orbital::appearance::Appearance;
+using orbital::i18n::tr;
 
 namespace settings {
 
@@ -105,7 +105,7 @@ private:
     }
 
     Appearance m_appearance;
-    dot::base::Subscription m_subscription;
+    orbital::base::Subscription m_subscription;
     CursorTheme::List m_themes;
     std::vector<ImageSelectionItem*> m_items;
     RowSlider* m_slider;

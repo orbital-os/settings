@@ -30,7 +30,7 @@ public:
     double pointerAcceleration() const;
     void setPointerAcceleration(double value);
 
-    dot::base::Signal<>& changed() { return m_service.changed; }
+    orbital::base::Signal<>& changed() { return m_service.changed; }
 
 private:
     CompositorService m_service;

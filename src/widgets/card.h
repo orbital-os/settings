@@ -12,7 +12,7 @@ namespace settings {
 // RoundedItem's ColumnLayout, its rows its children. A list card holds
 // ListRows edge to edge, without padding, so a row's press background
 // reaches the card's edge and its corners follow the card's.
-class Card : public dot::ui::ColumnLayout
+class Card : public orbital::ui::ColumnLayout
 {
 public:
     enum class Style {
@@ -23,15 +23,15 @@ public:
     explicit Card(Style style = Style::Padded);
 
 protected:
-    void paint(dot::ui::Painter& painter) override;
+    void paint(orbital::ui::Painter& painter) override;
 };
 
 
 // Kept for pages written before the toolkit had it; new code calls
-// dot::ui::themeCorners().
-inline dot::ui::Corners panelCorners()
+// orbital::ui::themeCorners().
+inline orbital::ui::Corners panelCorners()
 {
-    return dot::ui::themeCorners();
+    return orbital::ui::themeCorners();
 }
 
 } // namespace settings

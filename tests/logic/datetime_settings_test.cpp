@@ -15,8 +15,8 @@
 #include "pages/datetime/time.h"
 #include "service_thread.h"
 
-using namespace dot;
-using namespace dot::base;
+using namespace orbital;
+using namespace orbital::base;
 using settings::testing::ServiceThread;
 using settings::testing::waitFor;
 

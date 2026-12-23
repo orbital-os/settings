@@ -32,17 +32,17 @@ public:
     explicit Region(std::string configPath = defaultConfigPath());
 
     // As stored: an empty region or an unset choice follows the system.
-    const dot::base::RegionalPreferences& preferences() const { return m_preferences; }
+    const orbital::base::RegionalPreferences& preferences() const { return m_preferences; }
     // The chosen region, else the system's.
     std::string region() const;
     // How the session writes dates and numbers now.
-    dot::base::Locale locale() const;
+    orbital::base::Locale locale() const;
 
     void setRegion(const std::string& code);
     // 1 for Monday to 7 for Sunday; 0 for the region's.
     void setFirstDayOfWeek(int day);
-    void setMeasurementSystem(std::optional<dot::base::MeasurementSystem> system);
-    void setTemperatureUnit(std::optional<dot::base::TemperatureUnit> unit);
+    void setMeasurementSystem(std::optional<orbital::base::MeasurementSystem> system);
+    void setTemperatureUnit(std::optional<orbital::base::TemperatureUnit> unit);
     void setTwentyFourHour(std::optional<bool> enabled);
 
     // The catalog entries matching the search.
@@ -53,15 +53,15 @@ public:
     // Keeps catalog entries whose code or names contain the text, ignoring case.
     void search(const std::string& text);
 
-    dot::base::Signal<> changed;
+    orbital::base::Signal<> changed;
     // The catalog arrived or the search changed.
-    dot::base::Signal<> availableRegionsChanged;
-    dot::base::Signal<> loadingChanged;
+    orbital::base::Signal<> availableRegionsChanged;
+    orbital::base::Signal<> loadingChanged;
 
     static std::string defaultConfigPath();
     // The formats of the first preferred language in the stored region,
     // else the system's, with the stored choices.
-    static dot::base::Locale sessionLocale(const std::string& configPath);
+    static orbital::base::Locale sessionLocale(const std::string& configPath);
     // A region's name in the language of the user interface.
     static std::string displayName(const std::string& code);
     // Every region CLDR names, sorted by name.
@@ -73,10 +73,10 @@ private:
     void send(const char* method, int value);
 
     std::string m_configPath;
-    dot::base::dbus::Proxy m_service;
-    dot::base::dbus::Match m_changedMatch;
-    dot::base::Job m_catalogJob;
-    dot::base::RegionalPreferences m_preferences;
+    orbital::base::dbus::Proxy m_service;
+    orbital::base::dbus::Match m_changedMatch;
+    orbital::base::Job m_catalogJob;
+    orbital::base::RegionalPreferences m_preferences;
     std::vector<RegionEntry> m_catalog;
     std::string m_search;
     bool m_loaded = false;

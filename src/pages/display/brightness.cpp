@@ -6,7 +6,7 @@
 #include <algorithm>
 #include <cstdint>
 
-using namespace dot::base;
+using namespace orbital::base;
 
 namespace settings {
 

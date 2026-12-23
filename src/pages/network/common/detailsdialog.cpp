@@ -19,10 +19,10 @@
 #include "widgets/metrics.h"
 #include "window/settingswindow.h"
 
-using namespace dot::ui;
-using dot::i18n::format;
-using dot::i18n::tr;
-namespace nm = dot::networkmanager;
+using namespace orbital::ui;
+using orbital::i18n::format;
+using orbital::i18n::tr;
+namespace nm = orbital::networkmanager;
 
 namespace settings::network {
 
@@ -230,7 +230,7 @@ void DetailsDialog::showIpSettings(bool shown)
         // Not destroyed from inside its own callback.
         std::shared_ptr<View> gone = m_content->takeChild(m_ipSettings);
         m_ipSettings = nullptr;
-        dot::base::EventLoop::current()->post([gone] {});
+        orbital::base::EventLoop::current()->post([gone] {});
     }
     m_dialog->setBackVisible(shown);
     m_dialog->setTitle(shown ? std::string(tr("IP Settings")) : m_row.uniqueName);

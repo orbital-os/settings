@@ -10,7 +10,7 @@
 #include "widgets/metrics.h"
 #include "window/settingswindow.h"
 
-using namespace dot::ui;
+using namespace orbital::ui;
 
 namespace settings {
 

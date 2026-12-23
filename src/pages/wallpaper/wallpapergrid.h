@@ -9,7 +9,7 @@
 
 #include "ui/view.h"
 
-namespace dot::ui {
+namespace orbital::ui {
 class Icon;
 class Label;
 class RowLayout;
@@ -25,7 +25,7 @@ class WallpaperTile;
 // A titled section of wallpapers: one row of thumbnails, or all of them once
 // shown in full. Thumbnails stay 160 wide while they fit; a column is added
 // once every column can be at least 128 wide.
-class WallpaperGrid : public dot::ui::View
+class WallpaperGrid : public orbital::ui::View
 {
 public:
     // icon: a glyph before the title, for sections that stand for something
@@ -43,12 +43,12 @@ public:
     // A close button after the hovered title.
     void setClosable(bool closable);
 
-    dot::ui::SizeF sizeHint() const override;
+    orbital::ui::SizeF sizeHint() const override;
     double heightForWidth(double width) const override;
 
     std::function<void(const std::string& path)> onSelected;
     // At the point of the window where the add tile was clicked.
-    std::function<void(dot::ui::PointF position)> onAddRequested;
+    std::function<void(orbital::ui::PointF position)> onAddRequested;
     std::function<void(const std::string& path)> onRemoveRequested;
     std::function<void()> onCloseRequested;
 
@@ -81,26 +81,26 @@ private:
     bool m_closable = false;
     bool m_expanded = false;
 
-    dot::ui::RowLayout* m_header;
-    dot::ui::View* m_title;
-    dot::ui::Icon* m_icon;
-    dot::ui::Label* m_label;
-    dot::ui::Label* m_count;
+    orbital::ui::RowLayout* m_header;
+    orbital::ui::View* m_title;
+    orbital::ui::Icon* m_icon;
+    orbital::ui::Label* m_label;
+    orbital::ui::Label* m_count;
     WallpaperCloseButton* m_close;
     WallpaperLinkButton* m_showAll;
-    dot::ui::View* m_tiles;
+    orbital::ui::View* m_tiles;
     std::vector<WallpaperTile*> m_tileViews;
 };
 
 // The plain colours a background can be.
-class ColorSwatches : public dot::ui::View
+class ColorSwatches : public orbital::ui::View
 {
 public:
     ColorSwatches();
 
     void setCurrent(const std::string& color, bool colorSelected);
 
-    dot::ui::SizeF sizeHint() const override;
+    orbital::ui::SizeF sizeHint() const override;
     double heightForWidth(double width) const override;
 
     std::function<void(const std::string& color)> onSelected;

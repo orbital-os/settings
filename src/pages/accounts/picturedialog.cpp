@@ -21,10 +21,10 @@
 #include "widgets/card.h"
 #include "widgets/metrics.h"
 
-using namespace dot;
-using namespace dot::ui;
-using dot::i18n::format;
-using dot::i18n::tr;
+using namespace orbital;
+using namespace orbital::ui;
+using orbital::i18n::format;
+using orbital::i18n::tr;
 
 namespace settings {
 

@@ -24,10 +24,10 @@ class FakeService
 {
 public:
     FakeService()
-        : m_bus(dot::base::dbus::Connection::open(dot::base::dbus::Connection::Bus::Session,
-                                                       &dot::ui::Application::instance()->loop()))
+        : m_bus(orbital::base::dbus::Connection::open(orbital::base::dbus::Connection::Bus::Session,
+                                                       &orbital::ui::Application::instance()->loop()))
     {
-        m_object = std::make_unique<dot::base::dbus::Object>(
+        m_object = std::make_unique<orbital::base::dbus::Object>(
                 m_bus.get(), "/org/dot/Services/SoftwareUpdate", "org.dot.Services.SoftwareUpdate");
         m_object->addProperty("state", [this] { return state; });
         m_object->addProperty("updates", [this] { return updates; });
@@ -60,8 +60,8 @@ public:
     std::vector<std::string> calls;
 
 private:
-    std::unique_ptr<dot::base::dbus::Connection> m_bus;
-    std::unique_ptr<dot::base::dbus::Object> m_object;
+    std::unique_ptr<orbital::base::dbus::Connection> m_bus;
+    std::unique_ptr<orbital::base::dbus::Object> m_object;
 };
 
 } // namespace settings::testing

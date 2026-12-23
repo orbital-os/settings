@@ -15,7 +15,7 @@
 #include "service_thread.h"
 #include "shortcuts_fake.h"
 
-using namespace dot::base;
+using namespace orbital::base;
 using namespace settings;
 using settings::testing::FakeShortcuts;
 using settings::testing::ServiceThread;

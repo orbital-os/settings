@@ -13,7 +13,7 @@
 int main(int argc, char** argv)
 {
     testing::InitGoogleTest(&argc, argv);
-    dot::ui::Application application(argc, argv, dot::ui::Application::Platform::Headless);
+    orbital::ui::Application application(argc, argv, orbital::ui::Application::Platform::Headless);
     settings::setDataDirectory(SETTINGS_SOURCE_DIR);
     // The user's saved sidebar width would move every page.
     char scratch[] = "/tmp/settings-scenario-tests-XXXXXX";

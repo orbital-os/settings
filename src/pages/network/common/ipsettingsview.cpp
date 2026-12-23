@@ -16,9 +16,9 @@
 #include "widgets/rowcombobox.h"
 #include "widgets/sections.h"
 
-using namespace dot::ui;
-using dot::i18n::tr;
-namespace nm = dot::networkmanager;
+using namespace orbital::ui;
+using orbital::i18n::tr;
+namespace nm = orbital::networkmanager;
 
 namespace settings::network {
 

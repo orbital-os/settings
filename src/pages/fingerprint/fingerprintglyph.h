@@ -9,6 +9,6 @@ namespace settings {
 
 // A print of dashed ridges whorled around a curled core, as the area its
 // strokes cover, centred in a square of the given side.
-dot::ui::Path fingerprintGlyph(double size);
+orbital::ui::Path fingerprintGlyph(double size);
 
 } // namespace settings

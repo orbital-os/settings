@@ -9,7 +9,7 @@
 #include "base/signal.h"
 #include "dot/bluez/bluetooth_object.h"
 
-namespace dot::ui {
+namespace orbital::ui {
 class DialogButton;
 class DialogWindow;
 class Window;
@@ -24,7 +24,7 @@ class SwitchRow;
 class AdapterDetailsDialog
 {
 public:
-    AdapterDetailsDialog(dot::ui::Window* parent, std::shared_ptr<dot::bluez::BluetoothObject> adapter);
+    AdapterDetailsDialog(orbital::ui::Window* parent, std::shared_ptr<orbital::bluez::BluetoothObject> adapter);
     ~AdapterDetailsDialog();
 
     void show();
@@ -32,13 +32,13 @@ public:
 private:
     void update();
 
-    std::shared_ptr<dot::bluez::BluetoothObject> m_adapter;
-    std::unique_ptr<dot::ui::DialogWindow> m_dialog;
+    std::shared_ptr<orbital::bluez::BluetoothObject> m_adapter;
+    std::unique_ptr<orbital::ui::DialogWindow> m_dialog;
     InfoRow* m_address;
     SwitchRow* m_powered;
     SwitchRow* m_discoverable;
     SwitchRow* m_pairable;
-    dot::base::Subscription m_changed;
+    orbital::base::Subscription m_changed;
 };
 
 // A device's type, model, version and address, its trust and block
@@ -46,7 +46,7 @@ private:
 class DeviceDetailsDialog
 {
 public:
-    DeviceDetailsDialog(dot::ui::Window* parent, std::shared_ptr<dot::bluez::BluetoothObject> device);
+    DeviceDetailsDialog(orbital::ui::Window* parent, std::shared_ptr<orbital::bluez::BluetoothObject> device);
     ~DeviceDetailsDialog();
 
     void show();
@@ -54,18 +54,18 @@ public:
 private:
     void update();
 
-    std::shared_ptr<dot::bluez::BluetoothObject> m_device;
-    std::unique_ptr<dot::ui::DialogWindow> m_dialog;
+    std::shared_ptr<orbital::bluez::BluetoothObject> m_device;
+    std::unique_ptr<orbital::ui::DialogWindow> m_dialog;
     InfoRow* m_type;
     InfoRow* m_model;
     InfoRow* m_version;
     InfoRow* m_address;
     SwitchRow* m_trusted;
     SwitchRow* m_blocked;
-    dot::ui::DialogButton* m_forget;
+    orbital::ui::DialogButton* m_forget;
     // The Device Information service shows up once the device's services resolve.
     bool m_servicesResolved = false;
-    dot::base::Subscription m_changed;
+    orbital::base::Subscription m_changed;
 };
 
 } // namespace settings

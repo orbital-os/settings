@@ -14,11 +14,11 @@
 #include "ui/label.h"
 #include "widgets/metrics.h"
 
-using namespace dot::ui;
-using dot::fprint::Enrollment;
-using dot::fprint::Failure;
-using dot::fprint::ScanType;
-using dot::i18n::tr;
+using namespace orbital::ui;
+using orbital::fprint::Enrollment;
+using orbital::fprint::Failure;
+using orbital::fprint::ScanType;
+using orbital::i18n::tr;
 
 namespace settings {
 
@@ -99,7 +99,7 @@ Message scanningMessage(const Enrollment& enrollment, ScanType scanType)
 
 } // namespace
 
-EnrollDialog::EnrollDialog(SettingsWindow& parent, dot::fprint::Reader& reader,
+EnrollDialog::EnrollDialog(SettingsWindow& parent, orbital::fprint::Reader& reader,
                            std::unique_ptr<Enrollment> enrollment)
     : FormDialog(parent, tr("Add Fingerprint"), kWidth)
     , m_reader(reader)

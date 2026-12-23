@@ -12,8 +12,8 @@
 #include "pages/network/vpn/vpnformmodel.h"
 
 using namespace settings::network;
-namespace nm = dot::networkmanager;
-namespace schema = dot::networkmanager::vpn::schema;
+namespace nm = orbital::networkmanager;
+namespace schema = orbital::networkmanager::vpn::schema;
 
 static nm::VpnForm openVpnForm(const std::map<std::string, std::string>& data)
 {

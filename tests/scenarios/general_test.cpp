@@ -8,7 +8,7 @@
 #include "scenario.h"
 #include "ui/keys.h"
 
-using namespace dot::ui;
+using namespace orbital::ui;
 
 TEST(GeneralPage, LeadsToTheSystemWidePages)
 {

@@ -15,7 +15,7 @@
 #include "base/strings.h"
 #include "pages/language/language.h"
 
-using namespace dot::base;
+using namespace orbital::base;
 
 namespace settings {
 

@@ -8,7 +8,7 @@
 #include "base/dbus.h"
 #include "base/signal.h"
 
-namespace dot::timedate {
+namespace orbital::timedate {
 class TimeDate;
 }
 
@@ -20,7 +20,7 @@ class TimeSettings
 {
 public:
     // `configPath` is dot-services' settings.
-    explicit TimeSettings(dot::timedate::TimeDate& timeDate, std::string configPath = defaultConfigPath());
+    explicit TimeSettings(orbital::timedate::TimeDate& timeDate, std::string configPath = defaultConfigPath());
 
     bool useNtp() const { return m_useNtp; }
     // Shows at once; a refused or cancelled password puts it back.
@@ -34,15 +34,15 @@ public:
 
     static std::string defaultConfigPath();
 
-    dot::base::Signal<> useNtpChanged;
-    dot::base::Signal<> twentyFourChanged;
+    orbital::base::Signal<> useNtpChanged;
+    orbital::base::Signal<> twentyFourChanged;
 
 private:
-    dot::timedate::TimeDate& m_timeDate;
-    dot::base::Subscription m_timeDateChanged;
+    orbital::timedate::TimeDate& m_timeDate;
+    orbital::base::Subscription m_timeDateChanged;
     std::string m_configPath;
-    dot::base::dbus::Proxy m_service;
-    dot::base::dbus::Match m_changedMatch;
+    orbital::base::dbus::Proxy m_service;
+    orbital::base::dbus::Match m_changedMatch;
     bool m_canNtp;
     bool m_useNtp;
     bool m_twentyFour;

@@ -18,7 +18,7 @@
 #include "pages/language/region.h"
 #include "service_thread.h"
 
-using namespace dot;
+using namespace orbital;
 using namespace settings;
 using settings::testing::LanguageConfig;
 using namespace std::chrono_literals;

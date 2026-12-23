@@ -26,14 +26,14 @@ public:
     void setValue(int value);
 
     // available() or value() changed.
-    dot::base::Signal<> changed;
+    orbital::base::Signal<> changed;
 
 private:
     void refresh();
     void handleValueChanged(const std::string& display, int value);
 
-    dot::base::dbus::Proxy m_service;
-    std::vector<dot::base::dbus::Match> m_matches;
+    orbital::base::dbus::Proxy m_service;
+    std::vector<orbital::base::dbus::Match> m_matches;
     std::string m_display;
     bool m_available = false;
     int m_value = 0;

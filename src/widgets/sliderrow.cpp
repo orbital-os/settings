@@ -17,8 +17,8 @@
 #include "ui/theme.h"
 #include "widgets/metrics.h"
 
-using namespace dot::ui;
-using dot::i18n::trc;
+using namespace orbital::ui;
+using orbital::i18n::trc;
 
 namespace settings {
 
@@ -228,7 +228,7 @@ void RowSlider::layout()
 
 SliderRow::SliderRow(std::string text)
     : ListRow(std::move(text))
-    , m_settle(std::make_unique<dot::base::Timer>())
+    , m_settle(std::make_unique<orbital::base::Timer>())
 {
     setInteractive(false);
     setMinimumRowHeight(metrics::controlRowHeight);

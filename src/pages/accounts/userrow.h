@@ -11,7 +11,7 @@
 #include "dot/accounts/user_account.h"
 #include "widgets/listrow.h"
 
-namespace dot::ui {
+namespace orbital::ui {
 class Label;
 }
 
@@ -25,10 +25,10 @@ class UserAvatar;
 class UserRow : public ListRow
 {
 public:
-    UserRow(std::shared_ptr<dot::accounts::UserAccount> account, int64_t loggedInUid);
+    UserRow(std::shared_ptr<orbital::accounts::UserAccount> account, int64_t loggedInUid);
     ~UserRow() override;
 
-    const std::shared_ptr<dot::accounts::UserAccount>& account() const { return m_account; }
+    const std::shared_ptr<orbital::accounts::UserAccount>& account() const { return m_account; }
     // Shows a picture before the account has it.
     void showPicture(const std::string& path);
 
@@ -41,13 +41,13 @@ protected:
 private:
     void update();
 
-    std::shared_ptr<dot::accounts::UserAccount> m_account;
+    std::shared_ptr<orbital::accounts::UserAccount> m_account;
     int64_t m_loggedInUid;
-    dot::base::Subscription m_changed;
+    orbital::base::Subscription m_changed;
     UserAvatar* m_avatar;
-    dot::ui::Label* m_userName;
-    dot::ui::Label* m_realName;
-    dot::ui::Label* m_loggedIn;
+    orbital::ui::Label* m_userName;
+    orbital::ui::Label* m_realName;
+    orbital::ui::Label* m_loggedIn;
     IconButton* m_info;
 };
 

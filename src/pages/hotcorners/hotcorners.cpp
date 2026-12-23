@@ -8,8 +8,8 @@
 
 #include "base/i18n.h"
 
-using namespace dot::base;
-using dot::i18n::trc;
+using namespace orbital::base;
+using orbital::i18n::trc;
 
 namespace settings {
 

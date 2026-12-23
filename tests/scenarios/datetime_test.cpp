@@ -9,7 +9,7 @@
 #include "scenario.h"
 #include "ui/keys.h"
 
-using namespace dot;
+using namespace orbital;
 using namespace settings;
 
 namespace {

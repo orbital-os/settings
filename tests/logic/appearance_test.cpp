@@ -10,13 +10,13 @@
 // the Qt version's did.
 TEST(AppearanceClient, WaitsForTheServiceToReportAChange)
 {
-    dot::appearance::Appearance appearance;
+    orbital::appearance::Appearance appearance;
     int changes = 0;
-    dot::base::Subscription subscription = appearance.changed.connect([&changes] { ++changes; });
+    orbital::base::Subscription subscription = appearance.changed.connect([&changes] { ++changes; });
     const int accent = appearance.accentColor();
     appearance.setAccentColor(accent + 1);
-    appearance.setDarkModeSchedule(dot::appearance::Appearance::SunsetToSunrise);
+    appearance.setDarkModeSchedule(orbital::appearance::Appearance::SunsetToSunrise);
     EXPECT_EQ(appearance.accentColor(), accent);
-    EXPECT_EQ(appearance.darkModeSchedule(), int(dot::appearance::Appearance::Never));
+    EXPECT_EQ(appearance.darkModeSchedule(), int(orbital::appearance::Appearance::Never));
     EXPECT_EQ(changes, 0);
 }

@@ -10,7 +10,7 @@
 #include "ui/window.h"
 #include "window/settingswindow.h"
 
-using namespace dot;
+using namespace orbital;
 using namespace settings;
 
 namespace {

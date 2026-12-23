@@ -18,7 +18,7 @@
 #include "window/page.h"
 #include "window/settingswindow.h"
 
-using namespace dot::ui;
+using namespace orbital::ui;
 using namespace settings;
 using settings::testing::isHidden;
 using settings::testing::windowRect;

@@ -8,7 +8,7 @@
 #include "ui/keys.h"
 #include "ui/text_field.h"
 
-using namespace dot::ui;
+using namespace orbital::ui;
 
 TEST(AboutPage, ShowsTheSystemRows)
 {

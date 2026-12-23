@@ -10,7 +10,7 @@
 #include "base/timer.h"
 #include "widgets/formdialog.h"
 
-namespace dot::ui {
+namespace orbital::ui {
 class ColumnLayout;
 class DialogButton;
 class Label;
@@ -36,15 +36,15 @@ private:
     void select(const std::string& code);
 
     Language& m_language;
-    std::vector<dot::base::Subscription> m_subscriptions;
-    dot::base::Timer m_searchTimer;
+    std::vector<orbital::base::Subscription> m_subscriptions;
+    orbital::base::Timer m_searchTimer;
     SearchField* m_search;
-    dot::ui::ScrollView* m_scroll;
-    dot::ui::ColumnLayout* m_rows;
-    dot::ui::Label* m_empty;
+    orbital::ui::ScrollView* m_scroll;
+    orbital::ui::ColumnLayout* m_rows;
+    orbital::ui::Label* m_empty;
     Footnote* m_error;
-    dot::ui::DialogButton* m_cancel;
-    dot::ui::DialogButton* m_add;
+    orbital::ui::DialogButton* m_cancel;
+    orbital::ui::DialogButton* m_add;
     std::string m_selectedCode;
     bool m_adding = false;
 };

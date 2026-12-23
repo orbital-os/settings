@@ -5,7 +5,7 @@
 
 #include <algorithm>
 
-using namespace dot;
+using namespace orbital;
 
 namespace settings {
 

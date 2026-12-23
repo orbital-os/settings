@@ -8,7 +8,7 @@
 #include "ui/path.h"
 #include "ui/view.h"
 
-namespace dot::ui {
+namespace orbital::ui {
 class Animation;
 }
 
@@ -17,7 +17,7 @@ namespace settings {
 // A print of dashed ridges. It starts grey and takes the
 // accent colour from the middle outwards as the print is recorded; a
 // complete print turns green.
-class FingerprintView : public dot::ui::View
+class FingerprintView : public orbital::ui::View
 {
 public:
     FingerprintView();
@@ -31,20 +31,20 @@ public:
     double shownProgress() const { return m_shown; }
     void setComplete(bool complete);
 
-    dot::ui::SizeF sizeHint() const override { return {kSize, kSize}; }
+    orbital::ui::SizeF sizeHint() const override { return {kSize, kSize}; }
 
     static constexpr double kSize = 160;
 
 protected:
     void layout() override;
-    void paint(dot::ui::Painter& painter) override;
+    void paint(orbital::ui::Painter& painter) override;
 
 private:
     void build();
 
-    dot::ui::Path m_glyph;
-    dot::ui::SizeF m_builtFor;
-    std::unique_ptr<dot::ui::Animation> m_animation;
+    orbital::ui::Path m_glyph;
+    orbital::ui::SizeF m_builtFor;
+    std::unique_ptr<orbital::ui::Animation> m_animation;
     double m_target = 0;
     double m_shown = 0;
     double m_from = 0;

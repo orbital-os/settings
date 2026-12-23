@@ -21,8 +21,8 @@
 #include "window/pagelist.h"
 #include "window/settingswindow.h"
 
-using namespace dot::ui;
-using dot::i18n::tr;
+using namespace orbital::ui;
+using orbital::i18n::tr;
 
 namespace settings::network {
 
@@ -270,7 +270,7 @@ private:
 
     NetworkProxy m_proxy;
     FileChooser m_fileChooser;
-    dot::base::Subscription m_subscription;
+    orbital::base::Subscription m_subscription;
     ButtonGroup m_modes;
     bool m_needSave = false;
     bool m_saving = false;

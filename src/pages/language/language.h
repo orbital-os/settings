@@ -47,12 +47,12 @@ public:
     void removeLanguage(int index);
     void moveLanguage(int from, int to);
 
-    dot::base::Signal<> preferredLanguagesChanged;
+    orbital::base::Signal<> preferredLanguagesChanged;
     // The catalog arrived, the search changed or the preferred languages did.
-    dot::base::Signal<> availableLanguagesChanged;
-    dot::base::Signal<> loadingChanged;
-    dot::base::Signal<> savingChanged;
-    dot::base::Signal<> errorMessageChanged;
+    orbital::base::Signal<> availableLanguagesChanged;
+    orbital::base::Signal<> loadingChanged;
+    orbital::base::Signal<> savingChanged;
+    orbital::base::Signal<> errorMessageChanged;
 
     // The system's default language, until the user picks one.
     static std::string systemLanguage();
@@ -69,10 +69,10 @@ private:
     void saveLanguages(const std::vector<std::string>& codes);
 
     std::string m_configPath;
-    dot::base::dbus::Proxy m_service;
-    dot::base::dbus::Match m_changedMatch;
-    dot::base::dbus::PendingCall m_saveCall;
-    dot::base::Job m_catalogJob;
+    orbital::base::dbus::Proxy m_service;
+    orbital::base::dbus::Match m_changedMatch;
+    orbital::base::dbus::PendingCall m_saveCall;
+    orbital::base::Job m_catalogJob;
     std::vector<std::string> m_preferredCodes;
     std::vector<LanguageEntry> m_preferred;
     std::vector<LanguageEntry> m_catalog;

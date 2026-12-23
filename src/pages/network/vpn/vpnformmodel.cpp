@@ -8,9 +8,9 @@
 #include "base/i18n.h"
 #include "dot/networkmanager/types.h"
 
-using dot::i18n::tr;
-namespace nm = dot::networkmanager;
-namespace schema = dot::networkmanager::vpn::schema;
+using orbital::i18n::tr;
+namespace nm = orbital::networkmanager;
+namespace schema = orbital::networkmanager::vpn::schema;
 
 namespace settings::network {
 

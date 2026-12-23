@@ -11,8 +11,8 @@
 #include "touchpad_fake.h"
 #include "widgets/sliderrow.h"
 
-using namespace dot::base;
-using namespace dot::ui;
+using namespace orbital::base;
+using namespace orbital::ui;
 using namespace settings;
 using settings::testing::FakeTouchpad;
 using settings::testing::ServiceThread;

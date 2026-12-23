@@ -9,12 +9,12 @@
 namespace settings {
 
 // The toolkit's list-row choice, which a list row lets reach past its content edge.
-class RowComboBox : public dot::ui::RowComboBox, public TrailingOverhang
+class RowComboBox : public orbital::ui::RowComboBox, public TrailingOverhang
 {
 public:
-    using dot::ui::RowComboBox::RowComboBox;
+    using orbital::ui::RowComboBox::RowComboBox;
 
-    double trailingOverhang() const override { return dot::ui::RowComboBox::trailingOverhang(); }
+    double trailingOverhang() const override { return orbital::ui::RowComboBox::trailingOverhang(); }
 };
 
 } // namespace settings

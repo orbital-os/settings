@@ -10,11 +10,11 @@
 #include "pages/accounts/passwordchanger.h"
 #include "widgets/formdialog.h"
 
-namespace dot::accounts {
+namespace orbital::accounts {
 class AccountsManager;
 }
 
-namespace dot::ui {
+namespace orbital::ui {
 class DialogButton;
 class TextField;
 }
@@ -45,12 +45,12 @@ private:
 
     std::unique_ptr<PasswordChanger> m_changer;
     Card* m_form;
-    dot::ui::TextField* m_current = nullptr;
-    dot::ui::TextField* m_password;
-    dot::ui::TextField* m_verify;
+    orbital::ui::TextField* m_current = nullptr;
+    orbital::ui::TextField* m_password;
+    orbital::ui::TextField* m_verify;
     Footnote* m_error = nullptr;
-    dot::ui::DialogButton* m_cancel;
-    dot::ui::DialogButton* m_change;
+    orbital::ui::DialogButton* m_cancel;
+    orbital::ui::DialogButton* m_change;
 };
 
 // A new account: its name, password and type. Stays open, and refuses to
@@ -58,22 +58,22 @@ private:
 class AddUserDialog : public FormDialog
 {
 public:
-    AddUserDialog(SettingsWindow& parent, dot::accounts::AccountsManager& manager);
+    AddUserDialog(SettingsWindow& parent, orbital::accounts::AccountsManager& manager);
 
 private:
     void update();
     void add();
     void setWaiting(bool waiting);
 
-    dot::accounts::AccountsManager& m_manager;
+    orbital::accounts::AccountsManager& m_manager;
     Card* m_form;
-    dot::ui::TextField* m_name;
-    dot::ui::TextField* m_password;
-    dot::ui::TextField* m_verify;
+    orbital::ui::TextField* m_name;
+    orbital::ui::TextField* m_password;
+    orbital::ui::TextField* m_verify;
     RowComboBox* m_type;
     Footnote* m_error;
-    dot::ui::DialogButton* m_cancel;
-    dot::ui::DialogButton* m_add;
+    orbital::ui::DialogButton* m_cancel;
+    orbital::ui::DialogButton* m_add;
     bool m_waiting = false;
 };
 

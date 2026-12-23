@@ -10,7 +10,7 @@
 #include "window/options.h"
 #include "window/settingswindow.h"
 
-using namespace dot;
+using namespace orbital;
 
 static constexpr const char* kService = "org.dot.SettingsUI";
 static constexpr const char* kPath = "/SettingsUI";

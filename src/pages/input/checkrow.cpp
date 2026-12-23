@@ -6,7 +6,7 @@
 #include "ui/icon.h"
 #include "ui/theme.h"
 
-using namespace dot::ui;
+using namespace orbital::ui;
 
 namespace settings {
 

@@ -28,9 +28,9 @@
 
 extern char** environ;
 
-using namespace dot;
-using namespace dot::audio;
-using namespace dot::ui;
+using namespace orbital;
+using namespace orbital::audio;
+using namespace orbital::ui;
 using namespace settings;
 using namespace std::chrono_literals;
 

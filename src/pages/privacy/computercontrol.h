@@ -30,16 +30,16 @@ public:
     const std::vector<App>& allowedApps() const { return m_apps; }
     void forget(const std::string& path);
 
-    dot::base::Signal<> changed;
+    orbital::base::Signal<> changed;
 
 private:
     void reload();
 
-    dot::base::dbus::Proxy m_control;
-    dot::base::dbus::NameWatch m_watch;
-    dot::base::dbus::Match m_changedMatch;
-    dot::base::dbus::PendingCall m_reload;
-    dot::base::dbus::PendingCall m_forget;
+    orbital::base::dbus::Proxy m_control;
+    orbital::base::dbus::NameWatch m_watch;
+    orbital::base::dbus::Match m_changedMatch;
+    orbital::base::dbus::PendingCall m_reload;
+    orbital::base::dbus::PendingCall m_forget;
     std::vector<App> m_apps;
     bool m_available = false;
 };

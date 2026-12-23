@@ -22,9 +22,9 @@
 #include "window/page.h"
 #include "window/pagelist.h"
 
-using namespace dot::ui;
-using dot::base::ApplicationRegistry;
-using dot::i18n::tr;
+using namespace orbital::ui;
+using orbital::base::ApplicationRegistry;
+using orbital::i18n::tr;
 
 namespace settings {
 
@@ -130,8 +130,8 @@ private:
     }
 
     ComputerControl m_control;
-    dot::base::Subscription m_subscription;
-    dot::base::Subscription m_registry;
+    orbital::base::Subscription m_subscription;
+    orbital::base::Subscription m_registry;
     Card* m_unavailable;
     Label* m_unavailableLabel;
     Card* m_empty;

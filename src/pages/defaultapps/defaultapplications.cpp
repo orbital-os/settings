@@ -14,7 +14,7 @@
 #include "base/mime_database.h"
 
 namespace fs = std::filesystem;
-using namespace dot::base;
+using namespace orbital::base;
 
 namespace settings {
 

@@ -20,9 +20,9 @@
 #include "window/pagelist.h"
 #include "window/settingswindow.h"
 
-using namespace dot::ui;
-using dot::i18n::tr;
-namespace nm = dot::networkmanager;
+using namespace orbital::ui;
+using orbital::i18n::tr;
+namespace nm = orbital::networkmanager;
 
 namespace settings::network {
 
@@ -142,7 +142,7 @@ private:
     NetworkList m_list;
     nm::EnabledConnections m_enabled;
     nm::Handler m_handler;
-    std::vector<dot::base::Subscription> m_subscriptions;
+    std::vector<orbital::base::Subscription> m_subscriptions;
     std::unique_ptr<DetailsDialog> m_details;
     Card* m_card;
     SwitchRow* m_switch;
@@ -178,7 +178,7 @@ private:
 
     NetworkList m_list;
     nm::EnabledConnections m_enabled;
-    std::vector<dot::base::Subscription> m_subscriptions;
+    std::vector<orbital::base::Subscription> m_subscriptions;
     AvailabilityCallback m_callback;
     bool m_reported = false;
     bool m_available = false;

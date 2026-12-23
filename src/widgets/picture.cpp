@@ -6,7 +6,7 @@
 #include "ui/painter.h"
 #include "widgets/card.h"
 
-using namespace dot::ui;
+using namespace orbital::ui;
 
 namespace settings {
 

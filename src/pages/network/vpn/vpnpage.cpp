@@ -22,10 +22,10 @@
 #include "window/pagelist.h"
 #include "window/settingswindow.h"
 
-using namespace dot::ui;
-using dot::i18n::format;
-using dot::i18n::tr;
-namespace nm = dot::networkmanager;
+using namespace orbital::ui;
+using orbital::i18n::format;
+using orbital::i18n::tr;
+namespace nm = orbital::networkmanager;
 
 namespace settings::network {
 
@@ -232,7 +232,7 @@ private:
 
     NetworkList m_list;
     nm::Handler m_handler;
-    std::vector<dot::base::Subscription> m_subscriptions;
+    std::vector<orbital::base::Subscription> m_subscriptions;
     AddVpnDialog m_addDialog;
     std::unique_ptr<VpnDetailsDialog> m_details;
     FileChooser m_importChooser;

@@ -24,9 +24,9 @@ inline bool waitFor(const std::function<bool()>& condition,
 {
     if (condition())
         return true;
-    dot::base::EventLoop& loop = *dot::base::EventLoop::current();
+    orbital::base::EventLoop& loop = *orbital::base::EventLoop::current();
     const auto deadline = std::chrono::steady_clock::now() + timeout;
-    dot::base::Timer timer(&loop);
+    orbital::base::Timer timer(&loop);
     timer.onTimeout = [&] {
         if (condition() || std::chrono::steady_clock::now() >= deadline)
             loop.quit();
@@ -42,7 +42,7 @@ inline bool waitFor(const std::function<bool()>& condition,
 class ServiceThread
 {
 public:
-    using Setup = std::function<std::shared_ptr<void>(dot::base::dbus::Connection& bus)>;
+    using Setup = std::function<std::shared_ptr<void>(orbital::base::dbus::Connection& bus)>;
 
     ServiceThread(std::string name, Setup setup)
         : m_name(std::move(name))
@@ -60,9 +60,9 @@ public:
         m_ready = false;
         m_owned = false;
         m_thread = std::thread([this] {
-            dot::base::EventLoop loop;
-            std::unique_ptr<dot::base::dbus::Connection> bus =
-                    dot::base::dbus::Connection::open(dot::base::dbus::Connection::Bus::Session, &loop);
+            orbital::base::EventLoop loop;
+            std::unique_ptr<orbital::base::dbus::Connection> bus =
+                    orbital::base::dbus::Connection::open(orbital::base::dbus::Connection::Bus::Session, &loop);
             std::shared_ptr<void> objects = m_setup(*bus);
             const bool owned = bus->requestName(m_name);
             {
@@ -84,7 +84,7 @@ public:
     {
         if (!m_thread.joinable())
             return;
-        post([] { dot::base::EventLoop::current()->quit(); });
+        post([] { orbital::base::EventLoop::current()->quit(); });
         m_thread.join();
         std::lock_guard guard(m_mutex);
         m_loop = nullptr;
@@ -104,7 +104,7 @@ private:
     std::thread m_thread;
     std::mutex m_mutex;
     std::condition_variable m_readyChanged;
-    dot::base::EventLoop* m_loop = nullptr;
+    orbital::base::EventLoop* m_loop = nullptr;
     bool m_ready = false;
     bool m_owned = false;
 };
@@ -112,7 +112,7 @@ private:
 // Waits for a stopped service's name to leave the bus.
 inline bool waitForNameGone(const std::string& name)
 {
-    const dot::base::dbus::Proxy bus(dot::base::dbus::Connection::session(), "org.freedesktop.DBus",
+    const orbital::base::dbus::Proxy bus(orbital::base::dbus::Connection::session(), "org.freedesktop.DBus",
                                           "/org/freedesktop/DBus", "org.freedesktop.DBus");
     return waitFor([&] { return !bus.call("NameHasOwner", name).value<bool>().value_or(false); });
 }
@@ -120,7 +120,7 @@ inline bool waitForNameGone(const std::string& name)
 // Whether a session bus is there for services to run on.
 inline bool hasSessionBus()
 {
-    return dot::base::dbus::Connection::session() != nullptr;
+    return orbital::base::dbus::Connection::session() != nullptr;
 }
 
 } // namespace settings::testing

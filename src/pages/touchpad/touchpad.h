@@ -48,7 +48,7 @@ public:
     bool twoFingerSecondaryClick() const;
     void setTwoFingerSecondaryClick(bool enabled);
 
-    dot::base::Signal<>& changed() { return m_service.changed; }
+    orbital::base::Signal<>& changed() { return m_service.changed; }
 
 private:
     CompositorService m_service;

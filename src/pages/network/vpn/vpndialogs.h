@@ -11,7 +11,7 @@
 #include "base/signal.h"
 #include "dot/networkmanager/handler.h"
 
-namespace dot::ui {
+namespace orbital::ui {
 class ColumnLayout;
 class DialogButton;
 class DialogWindow;
@@ -39,7 +39,7 @@ class VpnEditor;
 class AddVpnDialog
 {
 public:
-    AddVpnDialog(SettingsWindow& window, dot::networkmanager::Handler& handler);
+    AddVpnDialog(SettingsWindow& window, orbital::networkmanager::Handler& handler);
     ~AddVpnDialog();
 
     void show();
@@ -52,19 +52,19 @@ private:
     void update();
 
     SettingsWindow& m_window;
-    dot::networkmanager::Handler& m_handler;
+    orbital::networkmanager::Handler& m_handler;
     std::unique_ptr<FormDialog> m_dialog;
-    std::vector<dot::base::Subscription> m_subscriptions;
+    std::vector<orbital::base::Subscription> m_subscriptions;
     // Read again each time the dialog opens, so a plugin installed meanwhile shows up.
-    std::vector<dot::networkmanager::vpn::Kind> m_kinds;
+    std::vector<orbital::networkmanager::vpn::Kind> m_kinds;
     bool m_adding = false;
     std::string m_error;
     RowComboBox* m_kindBox = nullptr;
     FormScroll* m_scroll = nullptr;
     VpnEditor* m_editor = nullptr;
     Footnote* m_errorLabel = nullptr;
-    dot::ui::DialogButton* m_cancelButton = nullptr;
-    dot::ui::DialogButton* m_addButton = nullptr;
+    orbital::ui::DialogButton* m_cancelButton = nullptr;
+    orbital::ui::DialogButton* m_addButton = nullptr;
 };
 
 // One VPN's settings, state, and the ways to export or remove it. Changes are
@@ -73,12 +73,12 @@ private:
 class VpnDetailsDialog
 {
 public:
-    VpnDetailsDialog(SettingsWindow& window, NetworkList& list, dot::networkmanager::Handler& handler,
+    VpnDetailsDialog(SettingsWindow& window, NetworkList& list, orbital::networkmanager::Handler& handler,
                      std::string connectionPath);
     ~VpnDetailsDialog();
 
     void show();
-    dot::ui::DialogWindow* dialog() const { return m_dialog.get(); }
+    orbital::ui::DialogWindow* dialog() const { return m_dialog.get(); }
 
 private:
     void update();
@@ -87,26 +87,26 @@ private:
 
     SettingsWindow& m_window;
     NetworkList& m_list;
-    dot::networkmanager::Handler& m_handler;
+    orbital::networkmanager::Handler& m_handler;
     std::string m_connectionPath;
-    std::unique_ptr<dot::ui::DialogWindow> m_dialog;
-    std::unique_ptr<dot::ui::FileChooser> m_exportChooser;
-    std::vector<dot::base::Subscription> m_subscriptions;
+    std::unique_ptr<orbital::ui::DialogWindow> m_dialog;
+    std::unique_ptr<orbital::ui::FileChooser> m_exportChooser;
+    std::vector<orbital::base::Subscription> m_subscriptions;
     bool m_found = false;
     bool m_saving = false;
     std::string m_error;
     std::string m_statusMessage;
-    dot::ui::ColumnLayout* m_content = nullptr;
+    orbital::ui::ColumnLayout* m_content = nullptr;
     FormScroll* m_scroll = nullptr;
     VpnEditor* m_editor = nullptr;
-    dot::ui::ColumnLayout* m_statusCard = nullptr;
+    orbital::ui::ColumnLayout* m_statusCard = nullptr;
     InfoRow* m_type = nullptr;
     InfoRow* m_status = nullptr;
     InfoRow* m_address = nullptr;
     ListRow* m_export = nullptr;
     Footnote* m_message = nullptr;
-    dot::ui::DialogButton* m_cancelButton = nullptr;
-    dot::ui::DialogButton* m_saveButton = nullptr;
+    orbital::ui::DialogButton* m_cancelButton = nullptr;
+    orbital::ui::DialogButton* m_saveButton = nullptr;
 };
 
 } // namespace settings::network

@@ -25,11 +25,11 @@
 #include "window/pagelist.h"
 #include "window/settingswindow.h"
 
-using namespace dot;
-using namespace dot::ui;
-using dot::i18n::tr;
-using dot::i18n::trn;
-using dot::i18n::trNoop;
+using namespace orbital;
+using namespace orbital::ui;
+using orbital::i18n::tr;
+using orbital::i18n::trn;
+using orbital::i18n::trNoop;
 
 namespace settings {
 

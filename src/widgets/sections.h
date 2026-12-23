@@ -14,21 +14,21 @@ namespace settings {
 
 // Text lined up with a card's text: a section's title above its card, or a
 // footnote below it.
-class SectionLabel : public dot::ui::Column
+class SectionLabel : public orbital::ui::Column
 {
 public:
     explicit SectionLabel(std::string text = {});
 
-    dot::ui::Label* label() const { return m_label; }
+    orbital::ui::Label* label() const { return m_label; }
     void setText(std::string text) { m_label->setText(std::move(text)); }
 
 private:
-    dot::ui::Label* m_label;
+    orbital::ui::Label* m_label;
 };
 
 // A titled group on a page: a section label over its content, set tightly so
 // the text reads as belonging to that content.
-class Section : public dot::ui::ColumnLayout
+class Section : public orbital::ui::ColumnLayout
 {
 public:
     explicit Section(std::string title = {});
@@ -46,7 +46,7 @@ public:
     explicit Footnote(std::string text = {});
 
     // Unset: the theme's disabled text colour.
-    void setColor(std::optional<dot::ui::ColorRecipe> color);
+    void setColor(std::optional<orbital::ui::ColorRecipe> color);
 };
 
 } // namespace settings

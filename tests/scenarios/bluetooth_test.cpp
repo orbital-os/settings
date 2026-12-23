@@ -15,8 +15,8 @@
 #include "scenario.h"
 #include "ui/application.h"
 
-using namespace dot;
-using namespace dot::ui;
+using namespace orbital;
+using namespace orbital::ui;
 using namespace settings;
 using namespace std::chrono_literals;
 

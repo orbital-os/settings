@@ -3,7 +3,7 @@
 
 #include "pages/fingerprint/fingerprintglyph.h"
 
-using namespace dot::ui;
+using namespace orbital::ui;
 
 namespace settings {
 

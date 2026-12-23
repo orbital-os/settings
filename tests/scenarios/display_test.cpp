@@ -23,10 +23,10 @@
 #include "ui/keys.h"
 #include "widgets/rowcombobox.h"
 
-using namespace dot;
-using namespace dot::base;
-using namespace dot::display;
-using namespace dot::ui;
+using namespace orbital;
+using namespace orbital::base;
+using namespace orbital::display;
+using namespace orbital::ui;
 using namespace settings;
 using namespace std::chrono_literals;
 

@@ -12,11 +12,11 @@
 #include "dot/networkmanager/ip_utils.h"
 #include "ui/cell_layout.h"
 
-namespace dot::networkmanager {
+namespace orbital::networkmanager {
 class Handler;
 }
 
-namespace dot::ui {
+namespace orbital::ui {
 class DialogButton;
 class TextField;
 }
@@ -34,7 +34,7 @@ namespace settings::network {
 // How a saved network gets its addresses and name servers, shown in place of
 // its details. Save writes the profile and applies it to the connection at
 // once; onFinished follows a save.
-class IpSettingsView : public dot::ui::ColumnLayout
+class IpSettingsView : public orbital::ui::ColumnLayout
 {
 public:
     explicit IpSettingsView(std::string connectionPath);
@@ -46,37 +46,37 @@ private:
     RowComboBox* addMethod(Card* card, const std::string& text);
     TextFieldRow* addField(Card* card, const std::string& text, const std::string& placeholder);
     void load();
-    dot::networkmanager::ip::Form collect() const;
+    orbital::networkmanager::ip::Form collect() const;
     void fillFromCurrent(bool v4);
     void save();
     void update();
 
     std::string m_connectionPath;
-    std::unique_ptr<dot::networkmanager::Handler> m_handler;
-    std::vector<dot::base::Subscription> m_subscriptions;
-    dot::networkmanager::ip::Form m_form;
+    std::unique_ptr<orbital::networkmanager::Handler> m_handler;
+    std::vector<orbital::base::Subscription> m_subscriptions;
+    orbital::networkmanager::ip::Form m_form;
     bool m_saving = false;
     std::string m_error;
 
     RowComboBox* m_ipv4Method;
     TextFieldRow* m_ipv4AddressRow;
-    dot::ui::TextField* m_ipv4Address;
+    orbital::ui::TextField* m_ipv4Address;
     TextFieldRow* m_ipv4NetmaskRow;
-    dot::ui::TextField* m_ipv4Netmask;
+    orbital::ui::TextField* m_ipv4Netmask;
     TextFieldRow* m_ipv4GatewayRow;
-    dot::ui::TextField* m_ipv4Gateway;
+    orbital::ui::TextField* m_ipv4Gateway;
     RowComboBox* m_ipv6Method;
     TextFieldRow* m_ipv6AddressRow;
-    dot::ui::TextField* m_ipv6Address;
+    orbital::ui::TextField* m_ipv6Address;
     TextFieldRow* m_ipv6PrefixRow;
-    dot::ui::TextField* m_ipv6Prefix;
+    orbital::ui::TextField* m_ipv6Prefix;
     TextFieldRow* m_ipv6GatewayRow;
-    dot::ui::TextField* m_ipv6Gateway;
+    orbital::ui::TextField* m_ipv6Gateway;
     SwitchRow* m_automaticDns;
-    dot::ui::TextField* m_dns;
+    orbital::ui::TextField* m_dns;
     Footnote* m_message;
-    dot::ui::DialogButton* m_cancelButton;
-    dot::ui::DialogButton* m_saveButton;
+    orbital::ui::DialogButton* m_cancelButton;
+    orbital::ui::DialogButton* m_saveButton;
 };
 
 } // namespace settings::network

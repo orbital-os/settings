@@ -7,7 +7,7 @@
 #include "ui/painter.h"
 #include "widgets/picture.h"
 
-using namespace dot::ui;
+using namespace orbital::ui;
 
 namespace settings {
 

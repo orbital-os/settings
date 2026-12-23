@@ -11,7 +11,7 @@
 #include "ui/layout.h"
 #include "ui/cell_layout.h"
 
-namespace dot::ui {
+namespace orbital::ui {
 class Animation;
 class Icon;
 class Label;
@@ -36,7 +36,7 @@ public:
 // its visible sibling rows; a separator runs between rows. Content goes into
 // the row after the label, a leading view before it, and details unfold
 // below the row while it is expanded.
-class ListRow : public dot::ui::View
+class ListRow : public orbital::ui::View
 {
 public:
     explicit ListRow(std::string text = {});
@@ -50,7 +50,7 @@ public:
     {
         return m_row->addChild<T>(std::forward<Args>(args)...);
     }
-    dot::ui::RowLayout* contentRow() const { return m_row; }
+    orbital::ui::RowLayout* contentRow() const { return m_row; }
     void setContentSpacing(double spacing);
 
     // Goes before the label: an icon, a colour swatch.
@@ -62,10 +62,10 @@ public:
         setLeadingView(std::move(view));
         return leading;
     }
-    void setLeadingView(std::unique_ptr<dot::ui::View> view);
+    void setLeadingView(std::unique_ptr<orbital::ui::View> view);
 
     // A panel that unfolds below the row while the row is expanded.
-    dot::ui::ColumnLayout* details();
+    orbital::ui::ColumnLayout* details();
     void setExpanded(bool expanded);
     bool isExpanded() const { return m_expanded; }
 
@@ -86,13 +86,13 @@ public:
     // For a row a ListView made: the view reuses rows, so they are not
     // siblings in row order, and the row's neighbours come from the view.
     // Call from bindItem with the row's index; a null view drops it.
-    void setViewIndex(dot::ui::ListView* view, int index);
+    void setViewIndex(orbital::ui::ListView* view, int index);
 
     bool isHighlighted() const;
     // The row itself, without its details.
     double rowHeight() const;
 
-    dot::ui::SizeF sizeHint() const override;
+    orbital::ui::SizeF sizeHint() const override;
     double heightForWidth(double width) const override;
     bool acceptsPointer() const override { return m_interactive; }
     bool acceptsFocus() const override { return m_interactive; }
@@ -104,14 +104,14 @@ public:
 
 protected:
     void layout() override;
-    void paint(dot::ui::Painter& painter) override;
+    void paint(orbital::ui::Painter& painter) override;
     void enabledChanged() override;
     void hoverChanged() override;
-    void pointerPress(const dot::ui::PointerEvent& event) override;
-    void pointerRelease(const dot::ui::PointerEvent& event) override;
-    bool keyPress(const dot::ui::KeyEvent& event) override;
+    void pointerPress(const orbital::ui::PointerEvent& event) override;
+    void pointerRelease(const orbital::ui::PointerEvent& event) override;
+    bool keyPress(const orbital::ui::KeyEvent& event) override;
 
-    dot::ui::Label* label() const { return m_label; }
+    orbital::ui::Label* label() const { return m_label; }
 
 private:
     // The visible list rows among the parent's children, around this one.
@@ -130,14 +130,14 @@ private:
     void updateLabelHints();
 
     std::string m_text;
-    dot::ui::RowLayout* m_row;
+    orbital::ui::RowLayout* m_row;
     // QML's Row of leading items, shown while it holds one.
-    dot::ui::Row* m_leadingBox;
-    dot::ui::View* m_leading = nullptr;
-    dot::ui::Label* m_label;
-    dot::ui::View* m_detailsClip = nullptr;
-    dot::ui::ColumnLayout* m_details = nullptr;
-    std::unique_ptr<dot::ui::Animation> m_detailsAnimation;
+    orbital::ui::Row* m_leadingBox;
+    orbital::ui::View* m_leading = nullptr;
+    orbital::ui::Label* m_label;
+    orbital::ui::View* m_detailsClip = nullptr;
+    orbital::ui::ColumnLayout* m_details = nullptr;
+    std::unique_ptr<orbital::ui::Animation> m_detailsAnimation;
     // 0 folded, 1 unfolded; animated between.
     double m_unfolded = 0;
     double m_unfoldedFrom = 0;
@@ -149,13 +149,13 @@ private:
     bool m_pressed = false;
     double m_minimumRowHeight;
     double m_labelBottomMargin = 0;
-    dot::ui::ListView* m_view = nullptr;
+    orbital::ui::ListView* m_view = nullptr;
     int m_viewIndex = -1;
 };
 
 // DotUI's switch with `rightPadding: 0` at the end of a row: its 8 px left
 // padding, then the indicator flush with the content edge.
-void setTrailingSwitchPadding(dot::ui::Switch* toggle);
+void setTrailingSwitchPadding(orbital::ui::Switch* toggle);
 
 // A row holding only a switch at its end, flush with the content edge; the
 // row itself does not react to clicks.
@@ -164,7 +164,7 @@ class SwitchRow : public ListRow
 public:
     explicit SwitchRow(std::string text = {});
 
-    dot::ui::Switch* control() const { return m_switch; }
+    orbital::ui::Switch* control() const { return m_switch; }
     void setChecked(bool checked);
     bool isChecked() const;
 
@@ -172,7 +172,7 @@ public:
     std::function<void(bool checked)> onToggled;
 
 private:
-    dot::ui::Switch* m_switch;
+    orbital::ui::Switch* m_switch;
 };
 
 // A row whose value is typed into it: the label, then a text field of the
@@ -183,17 +183,17 @@ class TextFieldRow : public ListRow
 public:
     TextFieldRow(std::string text, double fieldWidth);
 
-    dot::ui::TextField* field() const { return m_field; }
+    orbital::ui::TextField* field() const { return m_field; }
     void setFieldWidth(double width);
 
     bool acceptsPointer() const override { return true; }
 
 protected:
-    void pointerPress(const dot::ui::PointerEvent& event) override;
-    void pointerRelease(const dot::ui::PointerEvent& event) override;
+    void pointerPress(const orbital::ui::PointerEvent& event) override;
+    void pointerRelease(const orbital::ui::PointerEvent& event) override;
 
 private:
-    dot::ui::TextField* m_field;
+    orbital::ui::TextField* m_field;
 };
 
 // A read-only row: the label, then its value in secondary text. Hidden while
@@ -209,25 +209,25 @@ protected:
     void layout() override;
 
 private:
-    dot::ui::Label* m_value;
+    orbital::ui::Label* m_value;
 };
 
 // One of DotUI's glyphs at the end of a row.
-class TrailingIcon : public dot::ui::View, public TrailingOverhang
+class TrailingIcon : public orbital::ui::View, public TrailingOverhang
 {
 public:
     explicit TrailingIcon(std::string name, double size = 16);
 
-    dot::ui::Icon* icon() const { return m_icon; }
+    orbital::ui::Icon* icon() const { return m_icon; }
 
-    dot::ui::SizeF sizeHint() const override { return {m_size, m_size}; }
+    orbital::ui::SizeF sizeHint() const override { return {m_size, m_size}; }
     double trailingOverhang() const override { return m_overhang; }
 
 protected:
     void layout() override;
 
 private:
-    dot::ui::Icon* m_icon;
+    orbital::ui::Icon* m_icon;
     double m_size;
     double m_overhang;
 };
@@ -245,7 +245,7 @@ protected:
     void layout() override;
 
 private:
-    dot::ui::Label* m_value;
+    orbital::ui::Label* m_value;
 };
 
 } // namespace settings

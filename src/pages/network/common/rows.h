@@ -12,7 +12,7 @@
 #include "dot/networkmanager/network_model.h"
 #include "widgets/listrow.h"
 
-namespace dot::ui {
+namespace orbital::ui {
 class BusyIndicator;
 class Icon;
 }
@@ -24,7 +24,7 @@ class IconButton;
 namespace settings::network {
 
 // Puts the views in this order at the end of their parent's children.
-void arrange(dot::ui::View* parent, const std::vector<dot::ui::View*>& order);
+void arrange(orbital::ui::View* parent, const std::vector<orbital::ui::View*>& order);
 
 // The rows a card shows for a list of networks, one per network key, kept
 // across changes so a row's state and animation carry on.
@@ -32,13 +32,13 @@ template<typename RowType>
 class KeyedRows
 {
 public:
-    explicit KeyedRows(std::function<RowType*(dot::ui::View* parent)> make)
+    explicit KeyedRows(std::function<RowType*(orbital::ui::View* parent)> make)
         : m_make(std::move(make))
     {
     }
 
     // The rows for the keys in this order; rows of other keys go.
-    std::vector<RowType*> update(dot::ui::View* parent, const std::vector<std::string>& keys)
+    std::vector<RowType*> update(orbital::ui::View* parent, const std::vector<std::string>& keys)
     {
         std::map<std::string, RowType*> kept;
         std::vector<RowType*> rows;
@@ -57,7 +57,7 @@ public:
     }
 
 private:
-    std::function<RowType*(dot::ui::View* parent)> m_make;
+    std::function<RowType*(orbital::ui::View* parent)> m_make;
     std::map<std::string, RowType*> m_rows;
 };
 
@@ -69,10 +69,10 @@ public:
     WifiRow();
 
     // `displayed` is the state the row shows, which may lag behind NetworkManager's.
-    void setItem(const dot::networkmanager::NetworkItem& item,
-                 dot::networkmanager::ConnectionStatus displayed);
-    const dot::networkmanager::NetworkItem& item() const { return m_item; }
-    dot::networkmanager::ConnectionStatus displayedState() const { return m_displayed; }
+    void setItem(const orbital::networkmanager::NetworkItem& item,
+                 orbital::networkmanager::ConnectionStatus displayed);
+    const orbital::networkmanager::NetworkItem& item() const { return m_item; }
+    orbital::networkmanager::ConnectionStatus displayedState() const { return m_displayed; }
 
     std::function<void(WifiRow* row)> onInfo;
 
@@ -80,16 +80,16 @@ protected:
     void layout() override;
 
 private:
-    dot::networkmanager::NetworkItem m_item;
-    dot::networkmanager::ConnectionStatus m_displayed = dot::networkmanager::ConnectionStatus::Deactivated;
-    dot::ui::Icon* m_icon;
-    dot::ui::BusyIndicator* m_busy;
-    dot::ui::Icon* m_check;
-    dot::ui::Icon* m_lock;
+    orbital::networkmanager::NetworkItem m_item;
+    orbital::networkmanager::ConnectionStatus m_displayed = orbital::networkmanager::ConnectionStatus::Deactivated;
+    orbital::ui::Icon* m_icon;
+    orbital::ui::BusyIndicator* m_busy;
+    orbital::ui::Icon* m_check;
+    orbital::ui::Icon* m_lock;
     IconButton* m_info;
 };
 
 // Joined with a user name, which the join window asks for.
-bool isEnterprise(dot::networkmanager::SecurityType type);
+bool isEnterprise(orbital::networkmanager::SecurityType type);
 
 } // namespace settings::network

@@ -22,9 +22,9 @@
 #include "window/pagelist.h"
 #include "window/settingswindow.h"
 
-using namespace dot::ui;
-using dot::appearance::Appearance;
-using dot::i18n::tr;
+using namespace orbital::ui;
+using orbital::appearance::Appearance;
+using orbital::i18n::tr;
 
 namespace settings {
 
@@ -222,7 +222,7 @@ private:
 
     DockSettings m_settings;
     Appearance m_appearance;
-    dot::base::Subscription m_subscription;
+    orbital::base::Subscription m_subscription;
     std::vector<ImageSelectionItem*> m_directions;
     SliderRow* m_glass;
 };

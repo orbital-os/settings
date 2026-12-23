@@ -124,7 +124,7 @@ public:
     void setSocksProxyPort(const std::string& port);
 
     // The fields whose values changed, as Field bits.
-    dot::base::Signal<unsigned> changed;
+    orbital::base::Signal<unsigned> changed;
 
 private:
     void watch();
@@ -133,10 +133,10 @@ private:
 
     ProxySettings m_settings;
     bool m_useSameProxy = false;
-    dot::base::FileWatch m_watch;
-    dot::base::Timer m_reloadTimer;
+    orbital::base::FileWatch m_watch;
+    orbital::base::Timer m_reloadTimer;
     // The page sets every field in a row on Save; one write covers them all.
-    dot::base::Timer m_saveTimer;
+    orbital::base::Timer m_saveTimer;
 };
 
 } // namespace settings::network

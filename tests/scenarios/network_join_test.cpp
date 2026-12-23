@@ -12,10 +12,10 @@
 #include "scenario.h"
 #include "widgets/rowcombobox.h"
 
-using namespace dot::ui;
+using namespace orbital::ui;
 using namespace settings;
 using namespace settings::network;
-namespace nm = dot::networkmanager;
+namespace nm = orbital::networkmanager;
 
 namespace {
 

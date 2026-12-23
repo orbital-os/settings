@@ -20,9 +20,9 @@
 #include "widgets/colors.h"
 #include "widgets/metrics.h"
 
-using namespace dot::ui;
-using dot::i18n::format;
-using dot::i18n::tr;
+using namespace orbital::ui;
+using orbital::i18n::format;
+using orbital::i18n::tr;
 
 namespace settings {
 
@@ -717,7 +717,7 @@ ColorSwatches::ColorSwatches()
 void ColorSwatches::setCurrent(const std::string& color, bool colorSelected)
 {
     for (WallpaperSwatch* swatch : m_swatches)
-        swatch->setSelected(colorSelected && dot::base::strings::equalsIgnoreAsciiCase(swatch->name(), color));
+        swatch->setSelected(colorSelected && orbital::base::strings::equalsIgnoreAsciiCase(swatch->name(), color));
 }
 
 SizeF ColorSwatches::sizeHint() const

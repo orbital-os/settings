@@ -34,13 +34,13 @@ public:
     // An empty id turns the input method off.
     void select(const std::string& id);
 
-    dot::base::Signal<>& changed() { return m_service.changed; }
+    orbital::base::Signal<>& changed() { return m_service.changed; }
 
 private:
     void refreshMethods();
 
     CompositorService m_service;
-    dot::base::Subscription m_serviceChanged;
+    orbital::base::Subscription m_serviceChanged;
     bool m_wasAvailable = false;
     std::vector<Method> m_methods;
 };

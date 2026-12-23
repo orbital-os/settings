@@ -24,10 +24,10 @@
 #include "widgets/sections.h"
 #include "window/settingswindow.h"
 
-using namespace dot::ui;
-using dot::i18n::format;
-using dot::i18n::tr;
-namespace nm = dot::networkmanager;
+using namespace orbital::ui;
+using orbital::i18n::format;
+using orbital::i18n::tr;
+namespace nm = orbital::networkmanager;
 
 namespace settings::network {
 

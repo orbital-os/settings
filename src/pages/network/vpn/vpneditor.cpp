@@ -21,11 +21,11 @@
 #include "widgets/rowcombobox.h"
 #include "widgets/sections.h"
 
-using namespace dot::ui;
-using dot::i18n::format;
-using dot::i18n::tr;
-namespace nm = dot::networkmanager;
-namespace schema = dot::networkmanager::vpn::schema;
+using namespace orbital::ui;
+using orbital::i18n::format;
+using orbital::i18n::tr;
+namespace nm = orbital::networkmanager;
+namespace schema = orbital::networkmanager::vpn::schema;
 
 namespace settings::network {
 
@@ -494,7 +494,7 @@ private:
             // The card holds the button being clicked.
             std::shared_ptr<View> gone = m_peers->takeChild(owner);
             update();
-            dot::base::EventLoop::current()->post([gone] {});
+            orbital::base::EventLoop::current()->post([gone] {});
         };
         card.publicKey = addField(card.card, tr("Public key"), tr("Required"),
                                   [this, owner](const std::string& text) { peerOf(owner).publicKey = text; });

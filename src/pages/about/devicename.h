@@ -17,7 +17,7 @@ namespace settings {
 class DeviceName
 {
 public:
-    explicit DeviceName(dot::base::dbus::Connection* bus = dot::base::dbus::Connection::system());
+    explicit DeviceName(orbital::base::dbus::Connection* bus = orbital::base::dbus::Connection::system());
 
     DeviceName(const DeviceName&) = delete;
     DeviceName& operator=(const DeviceName&) = delete;
@@ -30,17 +30,17 @@ public:
     static std::string chooseName(const std::string& pretty, const std::string& staticName,
                                   const std::string& hostname);
 
-    dot::base::Signal<> changed;
+    orbital::base::Signal<> changed;
 
 private:
     std::string value(const char* name) const;
 
-    dot::base::dbus::Proxy m_service;
-    dot::base::dbus::Match m_propertiesMatch;
-    dot::base::dbus::PendingCall m_call;
-    dot::base::dbus::VariantMap m_values;
+    orbital::base::dbus::Proxy m_service;
+    orbital::base::dbus::Match m_propertiesMatch;
+    orbital::base::dbus::PendingCall m_call;
+    orbital::base::dbus::VariantMap m_values;
     // Kept so the adapters are known by the time the name changes.
-    std::shared_ptr<dot::bluez::Manager> m_bluetooth;
+    std::shared_ptr<orbital::bluez::Manager> m_bluetooth;
 };
 
 } // namespace settings

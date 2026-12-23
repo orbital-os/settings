@@ -14,9 +14,9 @@
 #include "window/page.h"
 #include "window/pagelist.h"
 
-using namespace dot;
-using namespace dot::ui;
-using dot::i18n::tr;
+using namespace orbital;
+using namespace orbital::ui;
+using orbital::i18n::tr;
 
 namespace settings {
 

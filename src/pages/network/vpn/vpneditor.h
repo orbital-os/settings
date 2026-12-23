@@ -13,7 +13,7 @@
 #include "pages/network/vpn/vpnformmodel.h"
 #include "ui/cell_layout.h"
 
-namespace dot::ui {
+namespace orbital::ui {
 class TextField;
 }
 
@@ -31,19 +31,19 @@ class WireGuardEditor;
 // What a VPN profile is made of, for the Add VPN and details dialogs: its
 // name, the fields of its kind, and who may use it, filled from and typed
 // into its VpnFormModel.
-class VpnEditor : public dot::ui::ColumnLayout
+class VpnEditor : public orbital::ui::ColumnLayout
 {
 public:
     VpnEditor();
     ~VpnEditor() override;
 
-    void load(const dot::networkmanager::VpnForm& form);
-    void setSecrets(const dot::networkmanager::VpnSecrets& secrets);
-    dot::networkmanager::VpnValues collect() const;
+    void load(const orbital::networkmanager::VpnForm& form);
+    void setSecrets(const orbital::networkmanager::VpnSecrets& secrets);
+    orbital::networkmanager::VpnValues collect() const;
     void focusFirst();
 
     const VpnFormModel& model() const { return m_model; }
-    const dot::networkmanager::VpnForm& form() const { return m_model.form(); }
+    const orbital::networkmanager::VpnForm& form() const { return m_model.form(); }
     bool installed() const { return m_model.installed(); }
     bool complete() const;
 
@@ -59,7 +59,7 @@ private:
     Footnote* m_notInstalled;
     // The name, then the first rows of the profile's kind.
     Card* m_basic;
-    dot::ui::TextField* m_name;
+    orbital::ui::TextField* m_name;
     PluginForm* m_plugin = nullptr;
     WireGuardEditor* m_wireGuard = nullptr;
     Card* m_switches;

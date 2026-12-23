@@ -25,12 +25,12 @@
 #include "window/page.h"
 #include "window/pagelist.h"
 
-using namespace dot;
-using namespace dot::audio;
-using namespace dot::ui;
-using dot::i18n::format;
-using dot::i18n::tr;
-using dot::i18n::trc;
+using namespace orbital;
+using namespace orbital::audio;
+using namespace orbital::ui;
+using orbital::i18n::format;
+using orbital::i18n::tr;
+using orbital::i18n::trc;
 
 namespace settings {
 

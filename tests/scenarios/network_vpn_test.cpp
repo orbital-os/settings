@@ -14,8 +14,8 @@
 #include "ui/window.h"
 
 using namespace settings::network;
-namespace nm = dot::networkmanager;
-namespace schema = dot::networkmanager::vpn::schema;
+namespace nm = orbital::networkmanager;
+namespace schema = orbital::networkmanager::vpn::schema;
 
 // The editor alone in a headless window, loaded with the form.
 struct EditorWindow
@@ -32,9 +32,9 @@ struct EditorWindow
         driver.layout();
     }
 
-    dot::ui::Window window;
+    orbital::ui::Window window;
     VpnEditor* editor = nullptr;
-    dot::ui::TestDriver driver{window, scenarioFailure};
+    orbital::ui::TestDriver driver{window, scenarioFailure};
 };
 
 TEST(VpnEditor, TypingFillsThePluginForm)

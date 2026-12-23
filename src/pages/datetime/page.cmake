@@ -1,4 +1,4 @@
 find_package(DotClients REQUIRED COMPONENTS timedate)
 find_package(PkgConfig REQUIRED)
 pkg_check_modules(SettingsDateTimeIcu REQUIRED IMPORTED_TARGET icu-i18n icu-uc)
-target_link_libraries(settings-core PUBLIC Dot::TimeDateClient PkgConfig::SettingsDateTimeIcu)
+target_link_libraries(settings-core PUBLIC Orbital::TimeDateClient PkgConfig::SettingsDateTimeIcu)

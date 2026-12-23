@@ -21,11 +21,11 @@ struct FakeMouse
     bool acceleration = true;
     double pointerAcceleration = 0;
     // On the service thread only.
-    dot::base::dbus::Object* object = nullptr;
+    orbital::base::dbus::Object* object = nullptr;
 };
 
 template<typename T>
-void addMouseSetting(dot::base::dbus::Object& object, FakeMouse& fake, const std::string& name,
+void addMouseSetting(orbital::base::dbus::Object& object, FakeMouse& fake, const std::string& name,
                      const std::string& setter, T FakeMouse::*field)
 {
     object.addProperty(name, [&fake, field] {
@@ -42,10 +42,10 @@ void addMouseSetting(dot::base::dbus::Object& object, FakeMouse& fake, const std
     });
 }
 
-inline std::shared_ptr<void> serveMouse(dot::base::dbus::Connection& bus, FakeMouse& fake)
+inline std::shared_ptr<void> serveMouse(orbital::base::dbus::Connection& bus, FakeMouse& fake)
 {
     auto object =
-            std::make_shared<dot::base::dbus::Object>(&bus, "/org/dot/Mouse1", "org.dot.Mouse1");
+            std::make_shared<orbital::base::dbus::Object>(&bus, "/org/dot/Mouse1", "org.dot.Mouse1");
     object->addProperty("available", [] { return true; });
     object->addSignal("availableChanged", "");
     addMouseSetting(*object, fake, "leftHanded", "setLeftHanded", &FakeMouse::leftHanded);

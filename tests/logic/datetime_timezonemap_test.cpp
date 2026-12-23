@@ -12,7 +12,7 @@
 #include "dot/timedate/time_date.h"
 #include "pages/datetime/timezonemap.h"
 
-using namespace dot;
+using namespace orbital;
 using namespace settings;
 
 namespace {

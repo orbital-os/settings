@@ -17,8 +17,8 @@
 #include "widgets/card.h"
 #include "widgets/iconbutton.h"
 
-using namespace dot;
-using namespace dot::ui;
+using namespace orbital;
+using namespace orbital::ui;
 using namespace settings;
 
 namespace {

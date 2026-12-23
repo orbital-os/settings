@@ -9,7 +9,7 @@
 
 #include "ui/view.h"
 
-namespace dot::ui {
+namespace orbital::ui {
 class Label;
 class ScrollView;
 }
@@ -24,7 +24,7 @@ class SidebarList;
 // groups. Typing lists matching pages, sub pages included, in place of the
 // groups; Up and Down move through them, Return opens one, Escape clears
 // the search.
-class Sidebar : public dot::ui::View
+class Sidebar : public orbital::ui::View
 {
 public:
     Sidebar();
@@ -46,20 +46,20 @@ public:
     bool isSearching() const;
     // A press at this point of the window, outside the search field, takes
     // the focus off it.
-    void releaseSearch(dot::ui::PointF windowPosition);
+    void releaseSearch(orbital::ui::PointF windowPosition);
 
     // The title's text, laid out as the header's title lines up with it.
-    dot::ui::Label* titleLabel() const { return m_title; }
+    orbital::ui::Label* titleLabel() const { return m_title; }
 
     // A click on a sidebar page, or a search result opened.
     std::function<void(const std::string& page, const std::string& rootPage)> onActivated;
 
-    dot::ui::SizeF sizeHint() const override;
+    orbital::ui::SizeF sizeHint() const override;
 
 protected:
     void layout() override;
-    void paint(dot::ui::Painter& painter) override;
-    bool keyPress(const dot::ui::KeyEvent& event) override;
+    void paint(orbital::ui::Painter& painter) override;
+    bool keyPress(const orbital::ui::KeyEvent& event) override;
 
 private:
     struct Result
@@ -77,13 +77,13 @@ private:
     int m_currentResult = -1;
     std::string m_currentPage;
     std::string m_currentRootPage;
-    dot::ui::Label* m_title;
+    orbital::ui::Label* m_title;
     SearchField* m_search;
-    dot::ui::ScrollView* m_listScroll;
+    orbital::ui::ScrollView* m_listScroll;
     SidebarList* m_list;
-    dot::ui::ScrollView* m_resultsScroll;
+    orbital::ui::ScrollView* m_resultsScroll;
     SidebarList* m_resultsList;
-    dot::ui::Label* m_noResults;
+    orbital::ui::Label* m_noResults;
 };
 
 } // namespace settings

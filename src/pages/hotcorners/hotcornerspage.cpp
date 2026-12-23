@@ -15,10 +15,10 @@
 #include "window/page.h"
 #include "window/pagelist.h"
 
-using namespace dot::ui;
-using dot::i18n::format;
-using dot::i18n::tr;
-using dot::i18n::trNoop;
+using namespace orbital::ui;
+using orbital::i18n::format;
+using orbital::i18n::tr;
+using orbital::i18n::trNoop;
 
 namespace settings {
 
@@ -100,7 +100,7 @@ private:
     }
 
     HotCorners m_corners;
-    dot::base::Subscription m_subscription;
+    orbital::base::Subscription m_subscription;
     Card* m_unavailable;
     Label* m_unavailableLabel;
     Card* m_list;

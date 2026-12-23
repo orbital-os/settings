@@ -19,10 +19,10 @@
 #include "base/locale.h"
 #include "dot/timedate/time_date.h"
 
-using namespace dot;
-using dot::i18n::format;
-using dot::i18n::tr;
-using dot::i18n::trn;
+using namespace orbital;
+using orbital::i18n::format;
+using orbital::i18n::tr;
+using orbital::i18n::trn;
 
 namespace settings {
 

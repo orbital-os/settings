@@ -30,18 +30,18 @@ public:
     // "Option + Shift" and the like, in the session's shortcut convention.
     std::string modifierText(int modifiers) const;
 
-    dot::base::Signal<> changed;
+    orbital::base::Signal<> changed;
 
 private:
     void reload();
 
-    dot::base::dbus::Proxy m_corners;
-    dot::base::dbus::NameWatch m_watch;
-    dot::base::dbus::Match m_changedMatch;
-    dot::base::dbus::PendingCall m_reload;
+    orbital::base::dbus::Proxy m_corners;
+    orbital::base::dbus::NameWatch m_watch;
+    orbital::base::dbus::Match m_changedMatch;
+    orbital::base::dbus::PendingCall m_reload;
     // By corner: a newer change of a corner replaces its older one.
-    std::map<std::string, dot::base::dbus::PendingCall> m_calls;
-    dot::base::dbus::VariantMap m_properties;
+    std::map<std::string, orbital::base::dbus::PendingCall> m_calls;
+    orbital::base::dbus::VariantMap m_properties;
     bool m_available = false;
     bool m_commandKeys = false;
 };

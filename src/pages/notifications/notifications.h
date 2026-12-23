@@ -40,17 +40,17 @@ public:
     // The list is not updated here: the shell's applicationsChanged reloads it.
     void setApplicationMode(const std::string& key, int mode);
 
-    dot::base::Signal<> doNotDisturbChanged;
-    dot::base::Signal<> applicationsChanged;
+    orbital::base::Signal<> doNotDisturbChanged;
+    orbital::base::Signal<> applicationsChanged;
 
 private:
     void loadApplications();
 
-    dot::base::dbus::Proxy m_shell;
-    dot::base::dbus::Match m_doNotDisturbMatch;
-    dot::base::dbus::Match m_applicationsMatch;
-    dot::base::dbus::PendingCall m_doNotDisturbCall;
-    dot::base::dbus::PendingCall m_applicationsCall;
+    orbital::base::dbus::Proxy m_shell;
+    orbital::base::dbus::Match m_doNotDisturbMatch;
+    orbital::base::dbus::Match m_applicationsMatch;
+    orbital::base::dbus::PendingCall m_doNotDisturbCall;
+    orbital::base::dbus::PendingCall m_applicationsCall;
     bool m_doNotDisturb = false;
     std::vector<Application> m_applications;
 };

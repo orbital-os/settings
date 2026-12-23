@@ -9,7 +9,7 @@
 #include "ui/application.h"
 #include "ui/keys.h"
 
-using namespace dot::ui;
+using namespace orbital::ui;
 
 static bool canGoBack(TestDriver& driver)
 {

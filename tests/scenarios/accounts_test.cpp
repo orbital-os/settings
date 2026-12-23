@@ -19,8 +19,8 @@
 #include "ui/window.h"
 #include "widgets/card.h"
 
-using namespace dot;
-using namespace dot::ui;
+using namespace orbital;
+using namespace orbital::ui;
 using namespace settings;
 
 static bool isEnabled(TestDriver& driver, const std::string& name)

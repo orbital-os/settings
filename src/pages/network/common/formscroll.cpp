@@ -7,7 +7,7 @@
 
 #include "ui/layout.h"
 
-using namespace dot::ui;
+using namespace orbital::ui;
 
 namespace settings::network {
 

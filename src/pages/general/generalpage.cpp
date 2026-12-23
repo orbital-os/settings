@@ -16,8 +16,8 @@
 #include "window/pagelist.h"
 #include "window/settingswindow.h"
 
-using namespace dot::ui;
-using dot::i18n::tr;
+using namespace orbital::ui;
+using orbital::i18n::tr;
 
 namespace settings::general {
 
@@ -60,7 +60,7 @@ private:
     }
 
     std::vector<std::pair<std::string, NavigationItem*>> m_items;
-    dot::base::Subscription m_subscription;
+    orbital::base::Subscription m_subscription;
 };
 
 } // namespace

@@ -9,7 +9,7 @@
 #include "base/signal.h"
 #include "dot/accounts/user_account.h"
 
-namespace dot::ui {
+namespace orbital::ui {
 class DialogButton;
 class DialogWindow;
 }
@@ -26,15 +26,15 @@ class SettingsWindow;
 class UserDetailsDialog
 {
 public:
-    UserDetailsDialog(SettingsWindow& window, std::shared_ptr<dot::accounts::UserAccount> account,
+    UserDetailsDialog(SettingsWindow& window, std::shared_ptr<orbital::accounts::UserAccount> account,
                       int64_t loggedInUid);
     ~UserDetailsDialog();
 
     UserDetailsDialog(const UserDetailsDialog&) = delete;
     UserDetailsDialog& operator=(const UserDetailsDialog&) = delete;
 
-    const std::shared_ptr<dot::accounts::UserAccount>& account() const { return m_account; }
-    dot::ui::DialogWindow* dialog() const { return m_dialog.get(); }
+    const std::shared_ptr<orbital::accounts::UserAccount>& account() const { return m_account; }
+    orbital::ui::DialogWindow* dialog() const { return m_dialog.get(); }
 
     void show();
     void close();
@@ -46,13 +46,13 @@ public:
 private:
     void update();
 
-    std::shared_ptr<dot::accounts::UserAccount> m_account;
+    std::shared_ptr<orbital::accounts::UserAccount> m_account;
     int64_t m_loggedInUid;
-    std::unique_ptr<dot::ui::DialogWindow> m_dialog;
-    dot::base::Subscription m_changed;
+    std::unique_ptr<orbital::ui::DialogWindow> m_dialog;
+    orbital::base::Subscription m_changed;
     InfoRow* m_type = nullptr;
     ListRow* m_password = nullptr;
-    dot::ui::DialogButton* m_delete = nullptr;
+    orbital::ui::DialogButton* m_delete = nullptr;
 };
 
 } // namespace settings

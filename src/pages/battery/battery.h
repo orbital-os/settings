@@ -12,7 +12,7 @@
 #include "base/signal.h"
 #include "base/timer.h"
 
-namespace dot::upower {
+namespace orbital::upower {
 class BatteryStatus;
 class Device;
 }
@@ -64,13 +64,13 @@ public:
     bool chargeLimitHeld() const;
     void setChargeLimitEnabled(bool enabled);
 
-    dot::base::Signal<> readyChanged;
-    dot::base::Signal<> availableChanged;
-    dot::base::Signal<> batteriesChanged;
-    dot::base::Signal<> capacityChanged;
-    dot::base::Signal<> lastChargedChanged;
-    dot::base::Signal<> udiChanged;
-    dot::base::Signal<> chargeLimitChanged;
+    orbital::base::Signal<> readyChanged;
+    orbital::base::Signal<> availableChanged;
+    orbital::base::Signal<> batteriesChanged;
+    orbital::base::Signal<> capacityChanged;
+    orbital::base::Signal<> lastChargedChanged;
+    orbital::base::Signal<> udiChanged;
+    orbital::base::Signal<> chargeLimitChanged;
 
 private:
     void watchBatteries();
@@ -78,13 +78,13 @@ private:
     void readKernelChargeLimits();
 
     bool m_mock;
-    std::shared_ptr<dot::upower::BatteryStatus> m_status;
+    std::shared_ptr<orbital::upower::BatteryStatus> m_status;
     std::vector<std::string> m_batteries;
     // One for each of m_batteries.
-    std::vector<std::unique_ptr<dot::upower::Device>> m_devices;
-    std::vector<dot::base::Subscription> m_subscriptions;
-    std::vector<dot::base::Subscription> m_deviceSubscriptions;
-    dot::base::Timer m_recheck;
+    std::vector<std::unique_ptr<orbital::upower::Device>> m_devices;
+    std::vector<orbital::base::Subscription> m_subscriptions;
+    std::vector<orbital::base::Subscription> m_deviceSubscriptions;
+    orbital::base::Timer m_recheck;
     int m_current = 0;
 
     bool m_chargeLimitSupported = false;

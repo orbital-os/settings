@@ -7,7 +7,7 @@
 
 #include "widgets/listrow.h"
 
-namespace dot::ui {
+namespace orbital::ui {
 class ThemeIcon;
 }
 
@@ -31,7 +31,7 @@ protected:
 
 private:
     TrailingIcon* m_check;
-    dot::ui::ThemeIcon* m_icon = nullptr;
+    orbital::ui::ThemeIcon* m_icon = nullptr;
     bool m_checked = false;
 };
 

@@ -12,7 +12,7 @@
 #include "base/timer.h"
 #include "pages/datetime/timezonemap.h"
 
-namespace dot::ui {
+namespace orbital::ui {
 class Window;
 }
 
@@ -32,7 +32,7 @@ public:
     TimeZoneDialog(const TimeZoneDialog&) = delete;
     TimeZoneDialog& operator=(const TimeZoneDialog&) = delete;
 
-    dot::ui::Window* window() const { return m_window.get(); }
+    orbital::ui::Window* window() const { return m_window.get(); }
 
     void show();
     // The window goes once the event being handled is over.
@@ -58,9 +58,9 @@ public:
     void apply();
 
     // After the selection, its candidates, the hovered zone or the clock changed.
-    dot::base::Signal<> changed;
+    orbital::base::Signal<> changed;
     // A new selection, or the dialog shown: the pin ripples.
-    dot::base::Signal<> selectionStarted;
+    orbital::base::Signal<> selectionStarted;
 
 private:
     class Root;
@@ -68,11 +68,11 @@ private:
     void updateInfo();
 
     TimeZoneMap& m_map;
-    std::unique_ptr<dot::ui::Window> m_window;
+    std::unique_ptr<orbital::ui::Window> m_window;
     Root* m_root = nullptr;
-    std::vector<dot::base::Subscription> m_subscriptions;
+    std::vector<orbital::base::Subscription> m_subscriptions;
     // Keeps the times shown up with the clock while open.
-    dot::base::Timer m_tick;
+    orbital::base::Timer m_tick;
     std::string m_selectedZone;
     std::vector<std::string> m_nearbyZones;
     std::string m_hoveredZone;

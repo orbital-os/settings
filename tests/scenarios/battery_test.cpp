@@ -8,7 +8,7 @@
 #include "scenario.h"
 #include "window/options.h"
 
-using namespace dot::ui;
+using namespace orbital::ui;
 using namespace settings;
 
 namespace {

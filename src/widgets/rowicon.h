@@ -7,7 +7,7 @@
 
 #include "ui/view.h"
 
-namespace dot::ui {
+namespace orbital::ui {
 class Icon;
 }
 
@@ -18,23 +18,23 @@ class Picture;
 // The sidebar's tile: a coloured rounded square with a white glyph, for the
 // sidebar and a list row's leading slot. The glyph is one of settings'
 // sidebar pictures, or a toolkit glyph when the name has no ".svg".
-class RowIcon : public dot::ui::View
+class RowIcon : public orbital::ui::View
 {
 public:
-    RowIcon(std::string glyph, dot::ui::Color tint);
+    RowIcon(std::string glyph, orbital::ui::Color tint);
 
-    void set(std::string glyph, dot::ui::Color tint);
+    void set(std::string glyph, orbital::ui::Color tint);
 
-    dot::ui::SizeF sizeHint() const override { return {24, 24}; }
+    orbital::ui::SizeF sizeHint() const override { return {24, 24}; }
 
 protected:
     void layout() override;
-    void paint(dot::ui::Painter& painter) override;
+    void paint(orbital::ui::Painter& painter) override;
 
 private:
-    dot::ui::Color m_tint;
+    orbital::ui::Color m_tint;
     Picture* m_picture;
-    dot::ui::Icon* m_glyph;
+    orbital::ui::Icon* m_glyph;
 };
 
 } // namespace settings

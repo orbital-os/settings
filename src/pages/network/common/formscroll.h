@@ -13,18 +13,18 @@ namespace settings::network {
 // A long form in a dialog: as tall as the form up to a limit, then scrolling.
 // It reaches `bleed` past its own sides, so the scroll bar runs along the
 // container's edge rather than the fields', which keep their inset.
-class FormScroll : public dot::ui::View
+class FormScroll : public orbital::ui::View
 {
 public:
-    FormScroll(std::unique_ptr<dot::ui::View> form, double bleed);
+    FormScroll(std::unique_ptr<orbital::ui::View> form, double bleed);
 
-    dot::ui::View* form() const { return m_form; }
+    orbital::ui::View* form() const { return m_form; }
     void scrollToTop();
 
     // The tallest it may be; unbounded while unset.
     std::function<double()> maximumHeight;
 
-    dot::ui::SizeF sizeHint() const override;
+    orbital::ui::SizeF sizeHint() const override;
     double heightForWidth(double width) const override;
 
 protected:
@@ -32,8 +32,8 @@ protected:
 
 private:
     double m_bleed;
-    dot::ui::ScrollView* m_scroll;
-    dot::ui::View* m_form;
+    orbital::ui::ScrollView* m_scroll;
+    orbital::ui::View* m_form;
 };
 
 } // namespace settings::network

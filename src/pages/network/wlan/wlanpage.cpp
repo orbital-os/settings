@@ -28,10 +28,10 @@
 #include "window/pagelist.h"
 #include "window/settingswindow.h"
 
-using namespace dot::ui;
+using namespace orbital::ui;
 using namespace std::chrono_literals;
-using dot::i18n::tr;
-namespace nm = dot::networkmanager;
+using orbital::i18n::tr;
+namespace nm = orbital::networkmanager;
 
 namespace settings::network {
 
@@ -179,7 +179,7 @@ private:
             return;
         m_requestedWireless = checked;
         ++m_wirelessRequests;
-        m_handler.enableWireless(checked, [this](const dot::base::dbus::Reply& reply) {
+        m_handler.enableWireless(checked, [this](const orbital::base::dbus::Reply& reply) {
             --m_wirelessRequests;
             if (reply.isError())
                 m_requestedWireless.reset();
@@ -278,8 +278,8 @@ private:
     NetworkList m_list;
     nm::EnabledConnections m_enabled;
     nm::Handler m_handler;
-    dot::base::Timer m_scanTimer;
-    std::vector<dot::base::Subscription> m_subscriptions;
+    orbital::base::Timer m_scanTimer;
+    std::vector<orbital::base::Subscription> m_subscriptions;
     NewNetworkDialog m_newNetwork;
     std::unique_ptr<DetailsDialog> m_details;
     std::optional<bool> m_requestedWireless;
@@ -320,7 +320,7 @@ private:
     }
 
     nm::EnabledConnections m_enabled;
-    dot::base::Subscription m_subscription;
+    orbital::base::Subscription m_subscription;
     AvailabilityCallback m_callback;
 };
 

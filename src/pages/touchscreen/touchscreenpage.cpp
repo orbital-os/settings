@@ -21,13 +21,13 @@ namespace settings {
 
 namespace {
 
-// The compositor's org.dot.Touchscreen1 service: the touch screens by
+// The compositor's org.orbital.Touchscreen1 service: the touch screens by
 // name, and those turned off.
 class Touchscreen
 {
 public:
     Touchscreen()
-        : m_service("org.dot.Touchscreen1")
+        : m_service("org.orbital.Touchscreen1")
     {
     }
 

@@ -9,8 +9,8 @@ using namespace orbital::base;
 
 namespace settings {
 
-static constexpr const char* kService = "org.dot.ComputerControl1";
-static constexpr const char* kPath = "/org/dot/ComputerControl1";
+static constexpr const char* kService = "org.orbital.ComputerControl1";
+static constexpr const char* kPath = "/org/orbital/ComputerControl1";
 
 static std::vector<ComputerControl::App> appsOf(const dbus::Reply& reply)
 {

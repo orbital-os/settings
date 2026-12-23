@@ -28,7 +28,7 @@ public:
                                                        &orbital::ui::Application::instance()->loop()))
     {
         m_object = std::make_unique<orbital::base::dbus::Object>(
-                m_bus.get(), "/org/dot/Services/SoftwareUpdate", "org.dot.Services.SoftwareUpdate");
+                m_bus.get(), "/org/orbital/Services/SoftwareUpdate", "org.orbital.Services.SoftwareUpdate");
         m_object->addProperty("state", [this] { return state; });
         m_object->addProperty("updates", [this] { return updates; });
         m_object->addProperty("phase", [this] { return phase; });
@@ -40,7 +40,7 @@ public:
         m_object->addMethod("cancel", [this] { calls.push_back("cancel"); });
         m_object->addMethod("restart", [this] { calls.push_back("restart"); });
         EXPECT_TRUE(m_object->publish());
-        EXPECT_TRUE(m_bus->requestName("org.dot.Services"));
+        EXPECT_TRUE(m_bus->requestName("org.orbital.Services"));
     }
 
     void change()

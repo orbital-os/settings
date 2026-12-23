@@ -25,8 +25,8 @@ static int readTimeout(const Settings& settings, const std::string& key, int fal
 }
 
 PowerSettings::PowerSettings()
-    : m_service(dbus::Connection::session(), "org.dot.Services", "/org/dot/Services/Power",
-                "org.dot.Services.Power")
+    : m_service(dbus::Connection::session(), "org.orbital.Services", "/org/orbital/Services/Power",
+                "org.orbital.Services.Power")
 {
     const Settings settings(paths::dotConfig("services"));
     m_batteryScreenOff = readTimeout(settings, "Power/BatteryScreenOff", kDefaultBatteryScreenOff);

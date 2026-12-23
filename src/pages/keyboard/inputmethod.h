@@ -11,7 +11,7 @@
 
 namespace settings {
 
-// Client of the compositor's org.dot.InputMethod1 service.
+// Client of the compositor's org.orbital.InputMethod1 service.
 class InputMethod
 {
 public:

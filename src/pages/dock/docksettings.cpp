@@ -14,7 +14,7 @@ using namespace orbital::base;
 namespace settings {
 
 DockSettings::DockSettings()
-    : m_dock(dbus::Connection::session(), "org.dot.Dock", "/Dock", "org.dot.Dock")
+    : m_dock(dbus::Connection::session(), "org.orbital.Dock", "/Dock", "org.orbital.Dock")
 {
     const Settings shell(paths::dotConfig("shell"));
     m_iconSize = int(shell.intValue("Dock/IconSize"));

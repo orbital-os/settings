@@ -11,7 +11,7 @@
 
 namespace settings {
 
-// The compositor's org.dot.HotCorners1: what each screen corner runs.
+// The compositor's org.orbital.HotCorners1: what each screen corner runs.
 class HotCorners
 {
 public:

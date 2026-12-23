@@ -123,7 +123,7 @@ const std::vector<KeyboardLayout>& keyboardLayouts()
 }
 
 Keyboard::Keyboard()
-    : m_service("org.dot.Keyboard1")
+    : m_service("org.orbital.Keyboard1")
 {
 }
 

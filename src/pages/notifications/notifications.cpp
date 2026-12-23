@@ -10,8 +10,8 @@ using namespace orbital::base;
 namespace settings {
 
 Notifications::Notifications()
-    : m_shell(dbus::Connection::session(), "org.dot.Notification", "/Notification",
-              "org.dot.Notification")
+    : m_shell(dbus::Connection::session(), "org.orbital.Notification", "/Notification",
+              "org.orbital.Notification")
 {
     m_doNotDisturb = m_shell.property<bool>("doNotDisturb").value_or(false);
     m_doNotDisturbMatch = m_shell.onSignal("doNotDisturbChanged", [this](const dbus::Message&) {

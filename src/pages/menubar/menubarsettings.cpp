@@ -11,7 +11,7 @@ using namespace orbital::base;
 namespace settings {
 
 MenuBarSettings::MenuBarSettings()
-    : m_menuBar(dbus::Connection::session(), "org.dot.MenuBar", "/MenuBar", "org.dot.MenuBar")
+    : m_menuBar(dbus::Connection::session(), "org.orbital.MenuBar", "/MenuBar", "org.orbital.MenuBar")
 {
     const Settings shell(paths::dotConfig("shell"));
     m_wifi = shell.boolValue("MenuBar/ShowWiFi", true);

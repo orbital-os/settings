@@ -26,7 +26,7 @@ struct TouchpadTest : ::testing::Test
     {
         if (!settings::testing::hasSessionBus())
             GTEST_SKIP() << "no session bus";
-        service.emplace("org.dot.Touchpad1",
+        service.emplace("org.orbital.Touchpad1",
                         [this](dbus::Connection& bus) { return settings::testing::serveTouchpad(bus, fake); });
         ASSERT_TRUE(service->start());
     }
@@ -36,7 +36,7 @@ struct TouchpadTest : ::testing::Test
         if (!service)
             return;
         service.reset();
-        settings::testing::waitForNameGone("org.dot.Touchpad1");
+        settings::testing::waitForNameGone("org.orbital.Touchpad1");
     }
 
     FakeTouchpad fake;

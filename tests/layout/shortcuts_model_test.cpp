@@ -26,7 +26,7 @@ struct ShortcutsModelTest : ::testing::Test
     {
         if (!settings::testing::hasSessionBus())
             GTEST_SKIP() << "no session bus";
-        service.emplace("org.dot.Shortcuts1",
+        service.emplace("org.orbital.Shortcuts1",
                         [this](dbus::Connection& bus) { return settings::testing::serveShortcuts(bus, fake); });
     }
 
@@ -35,7 +35,7 @@ struct ShortcutsModelTest : ::testing::Test
         if (!service)
             return;
         service.reset();
-        settings::testing::waitForNameGone("org.dot.Shortcuts1");
+        settings::testing::waitForNameGone("org.orbital.Shortcuts1");
     }
 
     FakeShortcuts fake;

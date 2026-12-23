@@ -10,7 +10,7 @@
 
 namespace settings::testing {
 
-// The compositor's org.dot.Touchpad1 as a stand-in, for a pad with
+// The compositor's org.orbital.Touchpad1 as a stand-in, for a pad with
 // physical buttons: no choice of secondary click.
 struct FakeTouchpad
 {
@@ -23,8 +23,8 @@ struct FakeTouchpad
 
 inline std::shared_ptr<void> serveTouchpad(orbital::base::dbus::Connection& bus, FakeTouchpad& fake)
 {
-    auto object = std::make_shared<orbital::base::dbus::Object>(&bus, "/org/dot/Touchpad1",
-                                                                 "org.dot.Touchpad1");
+    auto object = std::make_shared<orbital::base::dbus::Object>(&bus, "/org/orbital/Touchpad1",
+                                                                 "org.orbital.Touchpad1");
     object->addProperty("available", [] { return true; });
     object->addProperty("enabled", [] { return true; });
     object->addProperty("disableWithMouse", [] { return false; });

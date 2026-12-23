@@ -14,7 +14,7 @@ namespace settings {
 class MenuBarSettings
 {
 public:
-    // The names org.dot.MenuBar takes.
+    // The names org.orbital.MenuBar takes.
     static constexpr const char* kWiFi = "wifi";
     static constexpr const char* kBattery = "battery";
     static constexpr const char* kSound = "sound";

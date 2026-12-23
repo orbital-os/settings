@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Reion Wong <reionwong@gmail.com>
 // SPDX-License-Identifier: BSD-3-Clause
 
-// A stand-in for the compositor's org.dot.Shortcuts1 service, answering
+// A stand-in for the compositor's org.orbital.Shortcuts1 service, answering
 // in the JSON the real one produces.
 
 #pragma once
@@ -60,8 +60,8 @@ struct FakeShortcuts
 
 inline std::shared_ptr<void> serveShortcuts(orbital::base::dbus::Connection& bus, FakeShortcuts& fake)
 {
-    auto object = std::make_shared<orbital::base::dbus::Object>(&bus, "/org/dot/Shortcuts1",
-                                                                 "org.dot.Shortcuts1");
+    auto object = std::make_shared<orbital::base::dbus::Object>(&bus, "/org/orbital/Shortcuts1",
+                                                                 "org.orbital.Shortcuts1");
     object->addProperty("shortcutConvention", [&fake] {
         std::lock_guard guard(fake.mutex);
         return fake.convention;

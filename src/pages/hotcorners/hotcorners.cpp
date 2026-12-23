@@ -13,8 +13,8 @@ using orbital::i18n::trc;
 
 namespace settings {
 
-static constexpr const char* kService = "org.dot.HotCorners1";
-static constexpr const char* kPath = "/org/dot/HotCorners1";
+static constexpr const char* kService = "org.orbital.HotCorners1";
+static constexpr const char* kPath = "/org/orbital/HotCorners1";
 
 // The compositor's modifier bits, as in the shortcuts service.
 static constexpr int kShiftDown = 1 << 0;
@@ -49,7 +49,7 @@ HotCorners::HotCorners()
         m_properties = reply.value<dbus::VariantMap>().value_or(dbus::VariantMap());
         m_available = true;
     }
-    const dbus::Proxy shortcuts(bus, "org.dot.Shortcuts1", "/org/dot/Shortcuts1", "org.dot.Shortcuts1");
+    const dbus::Proxy shortcuts(bus, "org.orbital.Shortcuts1", "/org/orbital/Shortcuts1", "org.orbital.Shortcuts1");
     m_commandKeys = shortcuts.property<std::string>("shortcutConvention").value_or(std::string()) == "command";
     m_changedMatch = m_corners.onSignal("changed", [this](const dbus::Message&) { reload(); });
     m_watch = bus->watchName(kService, [this](const std::string& owner) {

@@ -166,7 +166,7 @@ void Battery::setPercentEnabled(bool enabled)
     if (m_mock)
         return;
 
-    dbus::Proxy(dbus::Connection::session(), "org.dot.MenuBar", "/MenuBar", "org.dot.MenuBar")
+    dbus::Proxy(dbus::Connection::session(), "org.orbital.MenuBar", "/MenuBar", "org.orbital.MenuBar")
             .send("setBatteryPercentage", enabled);
 }
 

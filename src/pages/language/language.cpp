@@ -21,9 +21,9 @@ using orbital::i18n::tr;
 
 namespace settings {
 
-static constexpr const char* kService = "org.dot.Services";
-static constexpr const char* kPath = "/org/dot/Services/Language";
-static constexpr const char* kInterface = "org.dot.Services.Language";
+static constexpr const char* kService = "org.orbital.Services";
+static constexpr const char* kPath = "/org/orbital/Services/Language";
+static constexpr const char* kInterface = "org.orbital.Services.Language";
 
 static icu::UnicodeString folded(const std::string& text)
 {

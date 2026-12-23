@@ -11,7 +11,7 @@
 
 namespace settings {
 
-// The compositor's org.dot.ComputerControl1: the apps whose agents may
+// The compositor's org.orbital.ComputerControl1: the apps whose agents may
 // control the computer without asking.
 class ComputerControl
 {

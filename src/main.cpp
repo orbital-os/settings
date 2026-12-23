@@ -12,7 +12,7 @@
 
 using namespace orbital;
 
-static constexpr const char* kService = "org.dot.SettingsUI";
+static constexpr const char* kService = "org.orbital.SettingsUI";
 static constexpr const char* kPath = "/SettingsUI";
 
 static void printHelp(const char* program)

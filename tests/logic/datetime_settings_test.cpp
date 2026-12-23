@@ -30,7 +30,7 @@ struct TimeSettingsFixture : ::testing::Test
     {
         dbus::Connection* bus = dbus::Connection::session();
         const dbus::Proxy daemon(bus, "org.freedesktop.DBus", "/org/freedesktop/DBus", "org.freedesktop.DBus");
-        if (!bus || daemon.call("NameHasOwner", std::string("org.dot.Services")).value<bool>().value_or(true))
+        if (!bus || daemon.call("NameHasOwner", std::string("org.orbital.Services")).value<bool>().value_or(true))
             GTEST_SKIP() << "Needs a private session bus: run the tests in dbus-run-session";
 
         timedated = std::make_unique<ServiceThread>("org.freedesktop.timedate1", [this](dbus::Connection& bus) {
@@ -52,9 +52,9 @@ struct TimeSettingsFixture : ::testing::Test
             object->publish();
             return std::shared_ptr<void>(object);
         });
-        services = std::make_unique<ServiceThread>("org.dot.Services", [this](dbus::Connection& bus) {
-            auto object = std::make_shared<dbus::Object>(&bus, "/org/dot/Services/Language",
-                                                         "org.dot.Services.Language");
+        services = std::make_unique<ServiceThread>("org.orbital.Services", [this](dbus::Connection& bus) {
+            auto object = std::make_shared<dbus::Object>(&bus, "/org/orbital/Services/Language",
+                                                         "org.orbital.Services.Language");
             object->addMethod("setTwentyFourHour", [this](int32_t value) { twentyFour = value; });
             object->publish();
             return std::shared_ptr<void>(object);
@@ -75,7 +75,7 @@ struct TimeSettingsFixture : ::testing::Test
         if (services) {
             services->stop();
             timedated->stop();
-            settings::testing::waitForNameGone("org.dot.Services");
+            settings::testing::waitForNameGone("org.orbital.Services");
             settings::testing::waitForNameGone("org.freedesktop.timedate1");
         }
     }

@@ -10,9 +10,9 @@ using namespace orbital::base;
 
 namespace settings {
 
-static constexpr const char* kService = "org.dot.Services";
-static constexpr const char* kPath = "/org/dot/Services/Brightness";
-static constexpr const char* kInterface = "org.dot.Services.Brightness";
+static constexpr const char* kService = "org.orbital.Services";
+static constexpr const char* kPath = "/org/orbital/Services/Brightness";
+static constexpr const char* kInterface = "org.orbital.Services.Brightness";
 
 Brightness::Brightness()
     : m_service(dbus::Connection::session(), kService, kPath, kInterface)

@@ -8,7 +8,7 @@
 
 namespace settings {
 
-// Client of the compositor's org.dot.Mouse1 service.
+// Client of the compositor's org.orbital.Mouse1 service.
 class Mouse
 {
 public:

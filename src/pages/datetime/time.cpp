@@ -20,8 +20,8 @@ std::string TimeSettings::defaultConfigPath()
 TimeSettings::TimeSettings(timedate::TimeDate& timeDate, std::string configPath)
     : m_timeDate(timeDate)
     , m_configPath(std::move(configPath))
-    , m_service(dbus::Connection::session(), "org.dot.Services", "/org/dot/Services/Language",
-                "org.dot.Services.Language")
+    , m_service(dbus::Connection::session(), "org.orbital.Services", "/org/orbital/Services/Language",
+                "org.orbital.Services.Language")
     , m_canNtp(timeDate.canNtp())
     , m_useNtp(timeDate.ntp())
 {

@@ -23,7 +23,7 @@ struct MouseTest : ::testing::Test
     {
         if (!settings::testing::hasSessionBus())
             GTEST_SKIP() << "no session bus";
-        service.emplace("org.dot.Mouse1",
+        service.emplace("org.orbital.Mouse1",
                         [this](dbus::Connection& bus) { return settings::testing::serveMouse(bus, fake); });
     }
 
@@ -32,7 +32,7 @@ struct MouseTest : ::testing::Test
         if (!service)
             return;
         service.reset();
-        settings::testing::waitForNameGone("org.dot.Mouse1");
+        settings::testing::waitForNameGone("org.orbital.Mouse1");
     }
 
     FakeMouse fake;

@@ -10,9 +10,9 @@ using namespace orbital::base;
 
 namespace settings {
 
-static constexpr const char* kService = "org.dot.Services";
-static constexpr const char* kPath = "/org/dot/Services/SoftwareUpdate";
-static constexpr const char* kInterface = "org.dot.Services.SoftwareUpdate";
+static constexpr const char* kService = "org.orbital.Services";
+static constexpr const char* kPath = "/org/orbital/Services/SoftwareUpdate";
+static constexpr const char* kInterface = "org.orbital.Services.SoftwareUpdate";
 
 
 static SoftwareUpdate::State stateFromName(const std::string& name)

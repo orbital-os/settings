@@ -96,6 +96,22 @@ msgid "System type"
 msgstr "Jenis sistem"
 
 #: src/pages/about/aboutpage.cpp
+msgid "Design"
+msgstr "Desain"
+
+#: src/pages/about/aboutpage.cpp
+msgid "Graphics"
+msgstr "Grafis"
+
+#: src/pages/about/aboutpage.cpp
+msgid "Toolkit"
+msgstr "Toolkit"
+
+#: src/pages/about/aboutpage.cpp
+msgid "Framework"
+msgstr "Kerangka kerja"
+
+#: src/pages/about/aboutpage.cpp
 msgid "Kernel version"
 msgstr "Versi kernel"
 
@@ -124,7 +140,7 @@ msgstr "Desktop dan aplikasi"
 msgid "Terminal and the icon theme are under the GNU General Public License 3.0."
 msgstr "Terminal dan tema ikon dilisensikan di bawah GNU General Public License 3.0."
 
-#: src/pages/about/licensespage.cpp
+#: src/pages/about/aboutpage.cpp src/pages/about/licensespage.cpp
 msgid "Compositor"
 msgstr "Compositor"
 

@@ -104,6 +104,14 @@ public:
         card->addChild<InfoRow>(tr("RAM"), about::memorySize())->setName("about:info");
         card->addChild<InfoRow>(tr("Internal storage"), about::internalStorage())->setName("about:info");
 
+        // Orbital's names for its own layers; the names are not translated.
+        Card* technologies = content()->addChild<Card>(Card::Style::List);
+        technologies->addChild<InfoRow>(tr("Compositor"), "Axis")->setName("about:technology");
+        technologies->addChild<InfoRow>(tr("Design"), "Halo")->setName("about:technology");
+        technologies->addChild<InfoRow>(tr("Graphics"), "Flux (OpenGL ES)")->setName("about:technology");
+        technologies->addChild<InfoRow>(tr("Toolkit"), "Nova")->setName("about:technology");
+        technologies->addChild<InfoRow>(tr("Framework"), "Cosmos")->setName("about:technology");
+
         Card* licensesCard = content()->addChild<Card>(Card::Style::List);
         NavigationItem* licenses = licensesCard->addChild<NavigationItem>(tr("Open-Source Licenses"));
         licenses->setName("about:licenses");

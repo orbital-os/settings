@@ -97,6 +97,22 @@ msgid "System type"
 msgstr ""
 
 #: src/pages/about/aboutpage.cpp
+msgid "Design"
+msgstr ""
+
+#: src/pages/about/aboutpage.cpp
+msgid "Graphics"
+msgstr ""
+
+#: src/pages/about/aboutpage.cpp
+msgid "Toolkit"
+msgstr ""
+
+#: src/pages/about/aboutpage.cpp
+msgid "Framework"
+msgstr ""
+
+#: src/pages/about/aboutpage.cpp
 msgid "Kernel version"
 msgstr ""
 
@@ -125,7 +141,7 @@ msgstr ""
 msgid "Terminal and the icon theme are under the GNU General Public License 3.0."
 msgstr ""
 
-#: src/pages/about/licensespage.cpp
+#: src/pages/about/aboutpage.cpp src/pages/about/licensespage.cpp
 msgid "Compositor"
 msgstr ""
 

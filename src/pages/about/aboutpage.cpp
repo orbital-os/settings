@@ -46,7 +46,7 @@ public:
         logo->setTint(ColorRecipe(ColorId::Text));
         logo->setLayoutHints({.preferredWidth = 96, .preferredHeight = 96,
                               .horizontalAlignment = Alignment::Center, .verticalAlignment = Alignment::Start});
-        Label* name = brand->addChild<Label>("Dot");
+        Label* name = brand->addChild<Label>("Orbital OS");
         name->setFontSize(metrics::points(22));
         name->setWeight(700);
         name->setColor(ColorRecipe(ColorId::Text));

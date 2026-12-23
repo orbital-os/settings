@@ -72,8 +72,8 @@ int main(int argc, char** argv)
     settings::setOptions(options);
 
     ui::Application application(argc, argv);
-    application.setApplicationId("dot-settings");
-    i18n::setDomain("dot-settings");
+    application.setApplicationId("orbital-settings");
+    i18n::setDomain("orbital-settings");
 
     // A running instance takes the request, and this process ends.
     base::dbus::Connection* bus = application.sessionBus();

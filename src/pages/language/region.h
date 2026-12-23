@@ -24,11 +24,11 @@ struct RegionEntry
 };
 
 // The session's region and the format choices that go with it, as
-// dot-services keeps them, and the catalog of regions.
+// orbital-services keeps them, and the catalog of regions.
 class Region
 {
 public:
-    // Reads dot-services' settings at the path.
+    // Reads orbital-services' settings at the path.
     explicit Region(std::string configPath = defaultConfigPath());
 
     // As stored: an empty region or an unset choice follows the system.

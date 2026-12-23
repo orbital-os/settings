@@ -22,12 +22,12 @@ struct LanguageEntry
     std::string searchText;
 };
 
-// The languages of the session, most preferred first, as dot-services
+// The languages of the session, most preferred first, as orbital-services
 // keeps them, and the catalog of languages that can be added.
 class Language
 {
 public:
-    // Reads the languages from dot-services' settings at the path.
+    // Reads the languages from orbital-services' settings at the path.
     explicit Language(std::string configPath = defaultConfigPath());
 
     // The first one is the system language.
@@ -57,7 +57,7 @@ public:
     // The system's default language, until the user picks one.
     static std::string systemLanguage();
     static std::string defaultConfigPath();
-    // From dot-services' settings, most preferred first.
+    // From orbital-services' settings, most preferred first.
     static std::vector<std::string> preferredLanguageCodes(const std::string& configPath);
     // The locale names are shown in.
     static std::string displayLanguage();

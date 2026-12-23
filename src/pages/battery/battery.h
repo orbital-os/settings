@@ -19,7 +19,7 @@ class Device;
 
 namespace settings {
 
-// The battery page's view of dot-services' batteries, plus each
+// The battery page's view of orbital-services' batteries, plus each
 // battery's capacity and UPower's charge limit. With --mock-battery it shows
 // sample values instead.
 class Battery

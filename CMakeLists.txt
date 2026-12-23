@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.16)
 
-project(dot-settings
+project(orbital-settings
     VERSION 1.0
     LANGUAGES CXX
 )
@@ -15,7 +15,7 @@ find_package(OrbitalToolkit REQUIRED)
 
 # Where the pictures are looked up; a scratch build that is never installed
 # can point it at src/ instead.
-set(SETTINGS_DATA_DIR ${CMAKE_INSTALL_FULL_DATADIR}/dot-settings CACHE PATH "Settings' installed data")
+set(SETTINGS_DATA_DIR ${CMAKE_INSTALL_FULL_DATADIR}/orbital-settings CACHE PATH "Settings' installed data")
 
 # Each page lives in src/pages/<page>/ and registers itself, so pages are
 # added without touching this file. A build may take some of them only.
@@ -125,15 +125,15 @@ target_link_libraries(${PROJECT_NAME} PRIVATE settings-ui)
 install(TARGETS ${PROJECT_NAME} RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
 install(DIRECTORY src/images/ DESTINATION ${SETTINGS_DATA_DIR}/images)
 
-dot_add_translations(dot-settings SOURCES src DESKTOP_FILES dot-settings.desktop)
+dot_add_translations(orbital-settings SOURCES src DESKTOP_FILES orbital-settings.desktop)
 install(FILES
-    ${CMAKE_CURRENT_BINARY_DIR}/dot-settings.desktop
+    ${CMAKE_CURRENT_BINARY_DIR}/orbital-settings.desktop
     DESTINATION ${CMAKE_INSTALL_DATADIR}/applications
 )
 
 install(FILES
-    src/datetime/60-dot-datetime.rules
-    src/about/60-dot-device-name.rules
+    src/datetime/60-orbital-datetime.rules
+    src/about/60-orbital-device-name.rules
     DESTINATION ${CMAKE_INSTALL_DATADIR}/polkit-1/rules.d
 )
 

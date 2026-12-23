@@ -56,7 +56,7 @@ static std::string accountPicture(const std::string& path)
     const std::string runtime = base::paths::runtimeDirectory();
     if (!encoded || runtime.empty())
         return path;
-    const std::string target = runtime + "/dot-account-picture.png";
+    const std::string target = runtime + "/orbital-account-picture.png";
     return base::file::writeAtomically(target, *encoded) ? target : path;
 }
 

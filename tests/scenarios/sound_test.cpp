@@ -101,11 +101,11 @@ protected:
             if (const char* value = std::getenv(name))
                 saved[name] = value;
         }
-        char directory[] = "/tmp/dot-sound-test-XXXXXX";
+        char directory[] = "/tmp/orbital-sound-test-XXXXXX";
         runtime = ::mkdtemp(directory);
         ::setenv("XDG_RUNTIME_DIR", runtime.c_str(), 1);
         ::setenv("PIPEWIRE_RUNTIME_DIR", runtime.c_str(), 1);
-        ::setenv("PIPEWIRE_REMOTE", "dot-audio-test", 1);
+        ::setenv("PIPEWIRE_REMOTE", "orbital-audio-test", 1);
         ::setenv("XDG_CONFIG_HOME", (runtime + "/config").c_str(), 1);
         ::setenv("XDG_STATE_HOME", (runtime + "/state").c_str(), 1);
         ::setenv("XDG_CACHE_HOME", (runtime + "/cache").c_str(), 1);
@@ -136,7 +136,7 @@ protected:
         const std::string log = runtime + "/servers.log";
         ASSERT_TRUE(server.start(base::paths::findExecutable("pipewire"),
                                  {"-c", SETTINGS_SOURCE_DIR "/../tests/support/sound_pipewire.conf"}, log));
-        ASSERT_TRUE(waitFor([] { return std::filesystem::exists(runtime + "/dot-audio-test"); }));
+        ASSERT_TRUE(waitFor([] { return std::filesystem::exists(runtime + "/orbital-audio-test"); }));
         ASSERT_TRUE(policy.start(base::paths::findExecutable("wireplumber"), {"--profile=policy"}, log));
     }
 

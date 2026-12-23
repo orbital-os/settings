@@ -24,7 +24,7 @@ namespace settings {
 namespace {
 
 // The read-only system of ADR 0002: shows whether /usr and /boot are locked and opens or
-// closes them through dot-readonly. Opening asks an administrator to authenticate (polkit).
+// closes them through orbital-readonly. Opening asks an administrator to authenticate (polkit).
 class SystemProtectionPage : public Page
 {
 public:
@@ -49,7 +49,7 @@ public:
     }
 
 private:
-    // dot-readonly status exits 0 when the system is locked and 1 when it is open.
+    // orbital-readonly status exits 0 when the system is locked and 1 when it is open.
     void refresh()
     {
         m_checker = std::make_unique<base::Process>(&Application::instance()->loop());
@@ -59,7 +59,7 @@ private:
             m_switch->setEnabled(available);
             m_switch->setChecked(available && code == 1);
         };
-        if (!m_checker->start("dot-readonly", {"status"})) {
+        if (!m_checker->start("orbital-readonly", {"status"})) {
             m_status->setValue(tr("Not available"));
             m_switch->setEnabled(false);
         }
@@ -70,7 +70,7 @@ private:
         m_changer = std::make_unique<base::Process>(&Application::instance()->loop());
         // Whatever happens, show what the system reports: the user may have dismissed the password dialog.
         m_changer->onFinished = [this](int, bool) { refresh(); };
-        if (!m_changer->start("pkexec", {"/usr/bin/dot-readonly", allow ? "disable" : "enable"}))
+        if (!m_changer->start("pkexec", {"/usr/bin/orbital-readonly", allow ? "disable" : "enable"}))
             refresh();
     }
 

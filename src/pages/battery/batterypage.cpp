@@ -266,7 +266,7 @@ private:
     Footnote* m_chargeLimitNote;
 };
 
-// The page is there while dot-services reports a battery; until the
+// The page is there while orbital-services reports a battery; until the
 // service has answered, there is none either way.
 class BatteryWatch : public AvailabilityWatch
 {

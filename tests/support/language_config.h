@@ -12,7 +12,7 @@
 
 namespace settings::testing {
 
-// dot-services' settings with the given languages, in a directory of its own.
+// orbital-services' settings with the given languages, in a directory of its own.
 class LanguageConfig
 {
 public:

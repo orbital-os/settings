@@ -379,7 +379,7 @@ static const PageRegistration registration(
         "softwareupdate",
         [](SettingsWindow& window) -> std::unique_ptr<Page> { return std::make_unique<SoftwareUpdatePage>(window); },
         [](SettingsWindow&, AvailabilityCallback callback) -> std::unique_ptr<AvailabilityWatch> {
-            // The updates come from dot-update through the session's service, which
+            // The updates come from orbital-update through the session's service, which
             // shows its own error when it cannot work.
             return answerOnce(true, std::move(callback));
         });

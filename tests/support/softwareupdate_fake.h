@@ -18,7 +18,7 @@ namespace settings::testing {
 
 using UpdateEntry = std::tuple<std::string, std::string, std::string>;
 
-// dot-services' software update object, on a connection of their own on the
+// orbital-services' software update object, on a connection of their own on the
 // test's session bus.
 class FakeService
 {

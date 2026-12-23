@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: dot-settings\n"
+"Project-Id-Version: orbital-settings\n"
 "Report-Msgid-Bugs-To: https://github.com/dot-linux\n"
 "POT-Creation-Date: 2026-11-23 18:28+0800\n"
 "PO-Revision-Date: 2026-11-13 16:33+0800\n"
@@ -2863,7 +2863,7 @@ msgid "license, copyright, source code, open source"
 msgstr "lisensi, hak cipta, kode sumber, sumber terbuka, open source"
 
 #: src/window/settingswindow.cpp src/window/sidebar.cpp
-#: dot-settings.desktop
+#: orbital-settings.desktop
 msgid "Settings"
 msgstr "Pengaturan"
 

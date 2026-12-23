@@ -11,7 +11,7 @@
 
 namespace settings {
 
-// dot-services' org.orbital.Services.SoftwareUpdate: the pending system
+// orbital-services' org.orbital.Services.SoftwareUpdate: the pending system
 // updates, which the service checks and installs while the session runs.
 // Read asynchronously and kept up to date, so the getters never block.
 class SoftwareUpdate

@@ -46,7 +46,7 @@ std::string cardDevice()
 using Request = std::tuple<std::string, bool, RequestedMode, uint32_t, uint32_t>;
 
 // The compositor's display service, the night light and brightness of
-// dot-services, on a thread of their own: the page reads brightness
+// orbital-services, on a thread of their own: the page reads brightness
 // with blocking calls.
 class FakeServices
 {

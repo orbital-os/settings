@@ -15,11 +15,11 @@ class TimeDate;
 namespace settings {
 
 // Network time, through timedated, and the session's 24-hour clock, which
-// dot-services keeps with the region.
+// orbital-services keeps with the region.
 class TimeSettings
 {
 public:
-    // `configPath` is dot-services' settings.
+    // `configPath` is orbital-services' settings.
     explicit TimeSettings(orbital::timedate::TimeDate& timeDate, std::string configPath = defaultConfigPath());
 
     bool useNtp() const { return m_useNtp; }

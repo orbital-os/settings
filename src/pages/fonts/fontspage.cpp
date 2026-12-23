@@ -27,7 +27,7 @@ namespace settings {
 
 namespace {
 
-// ThemeManager's fallback size in dot-core.
+// ThemeManager's fallback size in orbital-core.
 constexpr int kDefaultSize = 9;
 constexpr std::array<int, 11> kSizes = {8, 9, 10, 11, 12, 13, 14, 15, 16, 18, 20};
 // Indexes are the hinting levels, as fontconfig names them.

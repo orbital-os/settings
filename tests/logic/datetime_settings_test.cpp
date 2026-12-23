@@ -22,7 +22,7 @@ using settings::testing::waitFor;
 
 namespace {
 
-// timedated and dot-services on a private session bus: timedated
+// timedated and orbital-services on a private session bus: timedated
 // refuses to turn network time off, as a cancelled password does.
 struct TimeSettingsFixture : ::testing::Test
 {

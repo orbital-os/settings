@@ -54,7 +54,7 @@ struct FakeShortcuts
         return "{\"actions\":[{\"name\":\"lock-screen\",\"accelerators\":" + lock + ",\"defaults\":" + lock
                 + "},{\"name\":\"toggle-maximized\",\"accelerators\":" + maximize
                 + ",\"defaults\":" + maximizeDefaults
-                + "},{\"name\":\"not-a-dot-action\",\"accelerators\":[],\"defaults\":[]}]}";
+                + "},{\"name\":\"not-a-orbital-action\",\"accelerators\":[],\"defaults\":[]}]}";
     }
 };
 
